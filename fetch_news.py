@@ -5,45 +5,72 @@ import json
 import os
 import re
 import html
+from difflib import SequenceMatcher
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone, timedelta
 
 KST = timezone(timedelta(hours=9))
 DATA_FILE = "news_data.json"
 
-# 수집 키워드 설정 (구글 뉴스 RSS)
+# 안전관리·산업재해 등 비(非)노무 실무 키워드 제외
+EXCLUDE_WORDS = [
+    "중대재해", "중대재해처벌법", "산재", "산업재해", "산업안전", "안전보건",
+    "안전관리", "추락", "끼임", "매몰", "감전", "질식", "화재", "폭발",
+    "사망사고", "건설현장", "공사장", "안전사고", "작업중지", "안전점검",
+]
+
+# 유통업 인사·노무 특화 수집 키워드
 QUERIES = [
     {
-        "q": "(백화점 OR 유통업 OR 대형마트 OR 면세점) (노조 OR 임금 OR 근로 OR 인사 OR 노무 OR 파업)",
+        "q": "(백화점 OR 유통업 OR 대형마트 OR 면세점 OR 쇼핑몰) (노조 OR 임금 OR 근로 OR 인사 OR 노무 OR 파업 OR 교섭 OR 휴일 OR 의무휴업 OR 인력)",
         "default_cat": "issue",
         "tag": "백화점·유통업",
+        "media_type": "general",
     },
     {
-        "q": "(민주노총 OR 한국노총) (파업 OR 교섭 OR 임금 OR 투쟁 OR 근로 OR 노사)",
+        "q": "(민주노총 OR 한국노총) (파업 OR 교섭 OR 임금 OR 근로기준법 OR 노사 OR 정년 OR 최저임금)",
         "default_cat": "issue",
         "tag": "양대노총",
+        "media_type": "general",
     },
     {
-        "q": "(근로기준법 OR 노동조합법 OR 노동관계법령 OR 중대재해처벌법) (발의 OR 개정 OR 입법 OR 논의 OR 국회)",
+        "q": "(근로기준법 OR 노동조합법 OR 노동관계법령 OR 최저임금법 OR 남녀고용평등법) (발의 OR 개정 OR 입법 OR 논의 OR 국회 OR 통과)",
         "default_cat": "policy",
         "tag": "법령·발의",
+        "media_type": "general",
     },
     {
-        "q": "고용노동부 (보도자료 OR 정책 OR 지침 OR 근로감독 OR 발표 OR 개편)",
+        "q": "고용노동부 (임금 OR 근로시간 OR 통상임금 OR 휴가 OR 육아휴직 OR 정년 OR 노사 OR 근로감독 OR 행정해석 OR 지침)",
         "default_cat": "policy",
         "tag": "고용노동부",
+        "media_type": "general",
     },
     {
-        "q": "통상임금 OR 부당해고 OR \"직장 내 괴롭힘\" OR 노사협의회 OR 근로시간",
+        "q": "통상임금 OR 부당해고 OR \"직장 내 괴롭힘\" OR 노사협의회 OR 주52시간 OR 포괄임금제 OR 연장근로 OR 연차수당",
         "default_cat": "issue",
-        "tag": "노무일반",
+        "tag": "임금·통상임금",
+        "media_type": "general",
+    },
+    # 전문 매체 전용 수집
+    {
+        "q": "site:labortoday.co.kr (유통 OR 백화점 OR 임금 OR 통상임금 OR 근로기준법 OR 노조 OR 교섭 OR 해고 OR 징계 OR 근로시간 OR 정년 OR 판례)",
+        "default_cat": "issue",
+        "tag": "매일노동뉴스",
+        "media_type": "labortoday",
+    },
+    {
+        "q": "site:worklaw.co.kr (임금 OR 통상임금 OR 근로기준법 OR 노조 OR 해고 OR 징계 OR 근로시간 OR 판례 OR 유통 OR 인사 OR 노동법 OR 연차)",
+        "default_cat": "issue",
+        "tag": "월간노동법률",
+        "media_type": "worklaw",
     },
 ]
 
-RETAIL_WORDS = ["백화점", "유통", "면세점", "대형마트", "롯데쇼핑", "신세계", "현대백화점", "이마트", "홈플러스", "쿠팡"]
+RETAIL_WORDS = ["백화점", "유통", "면세점", "대형마트", "롯데쇼핑", "신세계", "현대백화점", "이마트", "홈플러스", "쿠팡", "올리브영", "편의점"]
 UNION_WORDS = ["민주노총", "한국노총", "양대노총"]
-LAW_WORDS = ["발의", "개정안", "입법", "법안", "국회", "시행령", "법령", "논의"]
-POLICY_WORDS = ["고용노동부", "노동부", "중앙노동위원회", "중노위", "최저임금위원회", "국회", "정부", "시행령", "입법예고"]
+LAW_WORDS = ["발의", "개정안", "입법", "법안", "국회", "시행령", "법령", "논의", "통과"]
+POLICY_WORDS = ["고용노동부", "노동부", "중앙노동위원회", "중노위", "최저임금위원회", "국회", "정부", "시행령", "입법예고", "행정해석"]
+STOP_WORDS = {"기자", "오늘", "관련", "대한", "위해", "이번", "논란", "이유", "발표", "추진", "검토", "예정", "속보", "단독", "종합", "영상", "포토"}
 
 
 def clean_text(text):
@@ -54,8 +81,66 @@ def clean_text(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def normalize_title(title):
-    return re.sub(r"[^가-힣a-zA-Z0-9]", "", title)
+def is_excluded(title):
+    return any(w in title for w in EXCLUDE_WORDS)
+
+
+def normalize_for_compare(title):
+    # 대괄호 태그([단독], [속보] 등) 및 특수문자 제거
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", title)
+    t = re.sub(r"[^가-힣a-zA-Z0-9\s]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def tokenize(title):
+    norm = normalize_for_compare(title)
+    return {w for w in norm.split() if len(w) >= 2 and w not in STOP_WORDS}
+
+
+def is_similar_article(a_title, a_date, b_title, b_date):
+    # 날짜가 2일 이상 차이나면 다른 시점의 후속 기사로 허용
+    try:
+        d1 = datetime.strptime(a_date, "%Y-%m-%d")
+        d2 = datetime.strptime(b_date, "%Y-%m-%d")
+        if abs((d1 - d2).days) > 2:
+            return False
+    except Exception:
+        pass
+
+    n1 = normalize_for_compare(a_title).replace(" ", "")
+    n2 = normalize_for_compare(b_title).replace(" ", "")
+    if not n1 or not n2:
+        return False
+    if n1 == n2:
+        return True
+
+    # 문자열 유사도 체크
+    if SequenceMatcher(None, n1, n2).ratio() >= 0.46:
+        return True
+
+    # 핵심 단어 겹침 비율 체크
+    t1 = tokenize(a_title)
+    t2 = tokenize(b_title)
+    if not t1 or not t2:
+        return False
+    common = t1 & t2
+    min_len = min(len(t1), len(t2))
+    if len(common) >= 3:
+        return True
+    if min_len >= 2 and (len(common) / min_len) >= 0.5:
+        return True
+
+    return False
+
+
+def detect_media_type(press, url, default_type):
+    if default_type in ("labortoday", "worklaw"):
+        return default_type
+    if "매일노동뉴스" in press or "labortoday.co.kr" in url:
+        return "labortoday"
+    if "노동법률" in press or "worklaw.co.kr" in url:
+        return "worklaw"
+    return "general"
 
 
 def classify_article(title, default_cat, base_tag):
@@ -73,26 +158,32 @@ def classify_article(title, default_cat, base_tag):
         priority = True
         priority_badge = "양대노총 동향"
     elif any(w in title for w in LAW_WORDS) and any(
-        w in title for w in ["근로", "노동", "임금", "노조", "해고", "중대재해", "산재", "육아휴직", "정년"]
+        w in title for w in ["근로", "노동", "임금", "노조", "해고", "육아휴직", "정년", "최저임금", "연차"]
     ):
         priority = True
         priority_badge = "법령 발의·논의"
 
-    # 세부 태그 생성
-    tags = [base_tag]
-    tag_map = {
-        "통상임금": "통상임금",
-        "부당해고": "부당해고",
-        "괴롭힘": "직장 내 괴롭힘",
-        "중대재해": "중대재해처벌법",
-        "근로기준법": "근로기준법",
-        "정년": "정년·고용",
-        "파업": "노사관계",
-        "교섭": "노사관계",
-    }
-    for kw, label in tag_map.items():
-        if kw in title and label not in tags:
+    # 유통업 인사·노무 특화 해시태그 매핑
+    tags = []
+    if base_tag not in ("매일노동뉴스", "월간노동법률"):
+        tags.append(base_tag)
+
+    tag_rules = [
+        (["백화점", "유통", "면세점", "대형마트", "롯데쇼핑", "신세계", "현대백화점", "이마트", "홈플러스"], "백화점·유통업"),
+        (["민주노총", "한국노총", "양대노총"], "양대노총"),
+        (["발의", "개정안", "입법", "법안", "시행령", "근로기준법", "노동조합법"], "법령·발의"),
+        (["고용노동부", "노동부", "중노위", "중앙노동위원회", "행정해석"], "고용노동부"),
+        (["통상임금", "임금", "최저임금", "포괄임금", "수당", "상여금", "퇴직금"], "임금·통상임금"),
+        (["근로시간", "주52시간", "연장근로", "휴일", "연차", "휴가", "교대근무", "의무휴업"], "근로시간·휴일"),
+        (["부당해고", "해고", "징계", "괴롭힘", "인사발령", "전보", "권고사직"], "해고·징계"),
+        (["노조", "교섭", "파업", "단체협약", "노사협의회", "임단협", "쟁의"], "노사·교섭"),
+    ]
+    for keywords, label in tag_rules:
+        if any(k in title for k in keywords) and label not in tags:
             tags.append(label)
+
+    if not tags:
+        tags.append("노사·교섭")
 
     return category, priority, priority_badge, tags[:3]
 
@@ -113,7 +204,6 @@ def fetch_google_news(query_info):
             source_el = item.find("source")
             press = clean_text(source_el.text) if source_el is not None and source_el.text else ""
 
-            # 제목 끝의 " - 언론사명" 제거
             if press and raw_title.endswith(f" - {press}"):
                 title = raw_title[: -(len(press) + 3)].strip()
             elif " - " in raw_title:
@@ -124,7 +214,7 @@ def fetch_google_news(query_info):
             else:
                 title = raw_title
 
-            if not title or not link:
+            if not title or not link or is_excluded(title):
                 continue
 
             try:
@@ -135,18 +225,20 @@ def fetch_google_news(query_info):
             date_str = dt.strftime("%Y-%m-%d")
             time_str = dt.strftime("%H:%M")
 
+            media_type = detect_media_type(press, link, query_info["media_type"])
             category, priority, priority_badge, tags = classify_article(
                 title, query_info["default_cat"], query_info["tag"]
             )
 
             items.append({
-                "id": f"{date_str}-{abs(hash(normalize_title(title))) % 10000000}",
+                "id": f"{date_str}-{abs(hash(normalize_for_compare(title))) % 10000000}",
                 "title": title,
-                "press": press or "주요 언론",
+                "press": press or ("매일노동뉴스" if media_type == "labortoday" else "월간노동법률" if media_type == "worklaw" else "주요 언론"),
                 "date": date_str,
                 "time": time_str,
                 "url": link,
                 "category": category,
+                "mediaType": media_type,
                 "priority": priority,
                 "priorityBadge": priority_badge,
                 "tags": tags,
@@ -156,46 +248,26 @@ def fetch_google_news(query_info):
     return items
 
 
+def deduplicate_articles(articles):
+    # 우선순위 높은 기사·최신 기사 순으로 정렬 후 유사 기사 제거
+    articles.sort(key=lambda x: (x["date"], 1 if x.get("priority") else 0, x.get("time", "")), reverse=True)
+    kept = []
+    for art in articles:
+        if is_excluded(art["title"]):
+            continue
+        m_type = art.get("mediaType", "general")
+        # 같은 매체 그룹(일반 언론 vs 매일노동뉴스 vs 월간노동법률) 내에서 중복 제거
+        duplicate = False
+        for existing in kept:
+            if existing.get("mediaType", "general") != m_type:
+                continue
+            if is_similar_article(art["title"], art["date"], existing["title"], existing["date"]):
+                duplicate = True
+                break
+        if not duplicate:
+            kept.append(art)
+    return kept
+
+
 def main():
-    # 기존 누적 데이터 불러오기 (지난 날짜 검색용)
     existing = []
-    if os.path.exists(DATA_FILE):
-        try:
-            with open(DATA_FILE, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                existing = data.get("articles", [])
-        except Exception:
-            existing = []
-
-    seen_titles = {normalize_title(a["title"]) for a in existing}
-    new_articles = []
-
-    for q in QUERIES:
-        fetched = fetch_google_news(q)
-        for art in fetched:
-            norm = normalize_title(art["title"])
-            if norm not in seen_titles:
-                seen_titles.add(norm)
-                new_articles.append(art)
-
-    # 최근 90일 기사만 유지 (파일 크기 관리)
-    cutoff = (datetime.now(KST) - timedelta(days=90)).strftime("%Y-%m-%d")
-    merged = [a for a in (new_articles + existing) if a.get("date", "") >= cutoff]
-
-    # 최신 날짜 → 주요 기사 → 최신 시간 순 정렬
-    merged.sort(key=lambda x: (x["date"], 1 if x.get("priority") else 0, x["time"]), reverse=True)
-
-    output = {
-        "updatedAt": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
-        "totalCount": len(merged),
-        "articles": merged,
-    }
-
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-    print(f"신규 기사 {len(new_articles)}건 추가 / 전체 {len(merged)}건 저장 완료")
-
-
-if __name__ == "__main__":
-    main()
