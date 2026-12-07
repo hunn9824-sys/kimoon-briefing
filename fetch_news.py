@@ -51,7 +51,6 @@ QUERIES = [
         "tag": "임금·통상임금",
         "media_type": "general",
     },
-    # 전문 매체 전용 수집
     {
         "q": "site:labortoday.co.kr (유통 OR 백화점 OR 임금 OR 통상임금 OR 근로기준법 OR 노조 OR 교섭 OR 해고 OR 징계 OR 근로시간 OR 정년 OR 판례)",
         "default_cat": "issue",
@@ -70,7 +69,15 @@ RETAIL_WORDS = ["백화점", "유통", "면세점", "대형마트", "롯데쇼�
 UNION_WORDS = ["민주노총", "한국노총", "양대노총"]
 LAW_WORDS = ["발의", "개정안", "입법", "법안", "국회", "시행령", "법령", "논의", "통과"]
 POLICY_WORDS = ["고용노동부", "노동부", "중앙노동위원회", "중노위", "최저임금위원회", "국회", "정부", "시행령", "입법예고", "행정해석"]
-STOP_WORDS = {"기자", "오늘", "관련", "대한", "위해", "이번", "논란", "이유", "발표", "추진", "검토", "예정", "속보", "단독", "종합", "영상", "포토"}
+
+# 중복 판별 시 무시할 일반적인 단어(노무 공통어·기사 관용어)
+STOP_WORDS = {
+    "기자", "오늘", "관련", "대한", "위해", "이번", "논란", "이유", "발표", "추진", "검토", "예정",
+    "속보", "단독", "종합", "영상", "포토", "뉴스", "보도", "진행", "개최", "실시", "대응", "강화",
+    "마련", "확대", "방안", "우려", "목소리", "본격", "시작", "나서", "열어", "개소", "제작", "예방",
+    "방지", "활용", "직장", "괴롭힘", "근로", "노동", "노무", "임금", "노조", "인사", "기업", "직원",
+}
+JOSA_PATTERN = re.compile(r"(에서|으로|까지|부터|에게|처럼|보다|라는|하고|에는|에도|은|는|이|가|을|를|의|에|로|과|와|도|만|들)$")
 
 
 def clean_text(text):
@@ -86,23 +93,26 @@ def is_excluded(title):
 
 
 def normalize_for_compare(title):
-    # 대괄호 태그([단독], [속보] 등) 및 특수문자 제거
     t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", title)
     t = re.sub(r"[^가-힣a-zA-Z0-9\s]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
 
-def tokenize(title):
+def extract_tokens(title):
     norm = normalize_for_compare(title)
-    return {w for w in norm.split() if len(w) >= 2 and w not in STOP_WORDS}
+    tokens = set()
+    for raw in norm.split():
+        w = JOSA_PATTERN.sub("", raw) if len(raw) >= 3 else raw
+        if len(w) >= 2 and w not in STOP_WORDS:
+            tokens.add(w)
+    return tokens
 
 
 def is_similar_article(a_title, a_date, b_title, b_date):
-    # 날짜가 2일 이상 차이나면 다른 시점의 후속 기사로 허용
     try:
         d1 = datetime.strptime(a_date, "%Y-%m-%d")
         d2 = datetime.strptime(b_date, "%Y-%m-%d")
-        if abs((d1 - d2).days) > 2:
+        if abs((d1 - d2).days) > 3:
             return False
     except Exception:
         pass
@@ -114,20 +124,26 @@ def is_similar_article(a_title, a_date, b_title, b_date):
     if n1 == n2:
         return True
 
-    # 문자열 유사도 체크
-    if SequenceMatcher(None, n1, n2).ratio() >= 0.46:
+    # 1) 문자열 유사도
+    if SequenceMatcher(None, n1, n2).ratio() >= 0.42:
         return True
 
-    # 핵심 단어 겹침 비율 체크
-    t1 = tokenize(a_title)
-    t2 = tokenize(b_title)
+    # 2) 핵심 고유어(조사·공통어 제거) 겹침 체크
+    t1 = extract_tokens(a_title)
+    t2 = extract_tokens(b_title)
     if not t1 or not t2:
         return False
-    common = t1 & t2
+
+    common = set()
+    for w1 in t1:
+        for w2 in t2:
+            if w1 == w2 or (len(w1) >= 2 and len(w2) >= 2 and (w1 in w2 or w2 in w1)):
+                common.add(min(w1, w2, key=len))
+
     min_len = min(len(t1), len(t2))
-    if len(common) >= 3:
+    if len(common) >= 2:
         return True
-    if min_len >= 2 and (len(common) / min_len) >= 0.5:
+    if min_len >= 2 and (len(common) / min_len) >= 0.4:
         return True
 
     return False
@@ -148,7 +164,6 @@ def classify_article(title, default_cat, base_tag):
     if any(w in title for w in POLICY_WORDS):
         category = "policy"
 
-    # 우선순위(오늘의 주요 기사) 판별
     priority = False
     priority_badge = ""
     if any(w in title for w in RETAIL_WORDS):
@@ -163,7 +178,6 @@ def classify_article(title, default_cat, base_tag):
         priority = True
         priority_badge = "법령 발의·논의"
 
-    # 유통업 인사·노무 특화 해시태그 매핑
     tags = []
     if base_tag not in ("매일노동뉴스", "월간노동법률"):
         tags.append(base_tag)
@@ -249,14 +263,13 @@ def fetch_google_news(query_info):
 
 
 def deduplicate_articles(articles):
-    # 우선순위 높은 기사·최신 기사 순으로 정렬 후 유사 기사 제거
+    # 최신 날짜 → 주요 기사 → 최신 시간 순으로 정렬 후, 유사 기사는 1건만 유지
     articles.sort(key=lambda x: (x["date"], 1 if x.get("priority") else 0, x.get("time", "")), reverse=True)
     kept = []
     for art in articles:
         if is_excluded(art["title"]):
             continue
         m_type = art.get("mediaType", "general")
-        # 같은 매체 그룹(일반 언론 vs 매일노동뉴스 vs 월간노동법률) 내에서 중복 제거
         duplicate = False
         for existing in kept:
             if existing.get("mediaType", "general") != m_type:
@@ -271,3 +284,44 @@ def deduplicate_articles(articles):
 
 def main():
     existing = []
+    if os.path.exists(DATA_FILE):
+        try:
+            with open(DATA_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                for a in data.get("articles", []):
+                    if is_excluded(a.get("title", "")):
+                        continue
+                    m_type = detect_media_type(a.get("press", ""), a.get("url", ""), a.get("mediaType", "general"))
+                    base_tag = "백화점·유통업" if any(w in a["title"] for w in RETAIL_WORDS) else "노사·교섭"
+                    cat, pri, p_badge, tags = classify_article(a["title"], a.get("category", "issue"), base_tag)
+                    a["mediaType"] = m_type
+                    a["category"] = cat
+                    a["priority"] = pri
+                    a["priorityBadge"] = p_badge
+                    a["tags"] = tags
+                    existing.append(a)
+        except Exception:
+            existing = []
+
+    fetched_all = []
+    for q in QUERIES:
+        fetched_all.extend(fetch_google_news(q))
+
+    cutoff = (datetime.now(KST) - timedelta(days=90)).strftime("%Y-%m-%d")
+    combined = [a for a in (fetched_all + existing) if a.get("date", "") >= cutoff]
+    cleaned = deduplicate_articles(combined)
+
+    output = {
+        "updatedAt": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "totalCount": len(cleaned),
+        "articles": cleaned,
+    }
+
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+    print(f"중복 제거 완료: 총 {len(cleaned)}건 저장")
+
+
+if __name__ == "__main__":
+    main()
