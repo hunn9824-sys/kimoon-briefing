@@ -219,4 +219,668 @@
     }
 
     .tag-chip {
-      background: var
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tag-chip:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .tag-chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-en {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-left: 8px;
+    }
+
+    .section-count {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Main Headline Grid */
+    .headline-section { margin-bottom: 34px; }
+
+    .headline-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+
+    .headline-sub-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .card-main {
+      border-top: 3px solid var(--accent);
+      padding: 24px;
+    }
+
+    .card-main .card-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 22px;
+      line-height: 1.4;
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .badge-retail { background: rgba(251, 191, 36, 0.15); color: var(--badge-retail); }
+    .badge-union { background: rgba(248, 113, 113, 0.15); color: var(--badge-union); }
+    .badge-law { background: rgba(56, 189, 248, 0.15); color: var(--badge-law); }
+    .badge-policy { background: var(--policy-soft); color: var(--policy); }
+    .badge-issue { background: var(--issue-soft); color: var(--issue); }
+    .badge-media { background: var(--media-soft); color: var(--media); }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .card-title:hover { color: var(--accent); }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-dim);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-star {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+
+    .btn-star.saved { color: var(--accent); }
+
+    /* Two-column Editorial Layout */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .columns.single { grid-template-columns: 1fr; }
+
+    .article-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-row {
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .article-row:last-child { border-bottom: none; }
+
+    .article-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .article-row-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .article-row-title:hover { color: var(--accent); }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #0c0f14;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .headline-grid, .columns { grid-template-columns: 1fr; }
+      .tab-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div id="today-display">날짜 불러오는 중...</div>
+        <div class="masthead-top-right">
+          <span id="updated-display">최근 수집 확인 중...</span>
+          <button class="btn-copy" id="copy-btn">브리핑 텍스트 복사</button>
+        </div>
+      </div>
+      <div class="masthead-center">
+        <h1 class="brand-title">기문 <span>Daily Briefing</span></h1>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="controls-row">
+        <div class="date-nav">
+          <button class="btn-ghost" id="prev-day" title="이전 날짜">◀</button>
+          <input type="date" id="date-picker" />
+          <button class="btn-ghost" id="next-day" title="다음 날짜">▶</button>
+          <button class="btn-ghost active" data-range="day">선택 일자</button>
+          <button class="btn-ghost" data-range="7d">최근 7일</button>
+          <button class="btn-ghost" data-range="all">전체 기간</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="키워드, 언론사 검색..." />
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="tabs" id="cat-tabs">
+          <button class="btn-ghost active" data-cat="all">전체</button>
+          <button class="btn-ghost" data-cat="policy">고용노동부 정책 등</button>
+          <button class="btn-ghost" data-cat="issue">노무 Issue</button>
+          <span class="tab-divider"></span>
+          <button class="btn-ghost media-tab" data-cat="labortoday">매일노동뉴스</button>
+          <button class="btn-ghost media-tab" data-cat="worklaw">월간노동법률</button>
+          <span class="tab-divider"></span>
+          <button class="btn-ghost" data-cat="scrap">스크랩함 (<span id="scrap-count">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="tags-bar" id="tags-bar">
+        <button class="tag-chip active" data-tag="all">#전체</button>
+        <button class="tag-chip" data-tag="백화점·유통업">#백화점·유통업</button>
+        <button class="tag-chip" data-tag="양대노총">#양대노총</button>
+        <button class="tag-chip" data-tag="법령·발의">#법령·발의</button>
+        <button class="tag-chip" data-tag="고용노동부">#고용노동부</button>
+        <button class="tag-chip" data-tag="임금·통상임금">#임금·통상임금</button>
+        <button class="tag-chip" data-tag="근로시간·휴일">#근로시간·휴일</button>
+        <button class="tag-chip" data-tag="해고·징계">#해고·징계</button>
+        <button class="tag-chip" data-tag="노사·교섭">#노사·교섭</button>
+      </div>
+    </section>
+
+    <main id="content-area">
+      <div class="empty-state">기사를 불러오는 중입니다...</div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">클립보드에 복사되었습니다.</div>
+
+  <script>
+    const state = {
+      articles: [],
+      selectedDate: getTodayKST(),
+      range: 'day', // 'day' | '7d' | 'all'
+      category: 'all', // 'all' | 'policy' | 'issue' | 'labortoday' | 'worklaw' | 'scrap'
+      tag: 'all',
+      query: '',
+      scraps: new Set(JSON.parse(localStorage.getItem('kimoon_scraps') || '[]'))
+    };
+
+    function getTodayKST() {
+      const now = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return now.toISOString().slice(0, 10);
+    }
+
+    function formatKoreanDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      return `${y}년 ${m}월 ${d}일 (${days[dt.getDay()]})`;
+    }
+
+    function shiftDate(dateStr, delta) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + delta));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getPriorityBadgeClass(label) {
+      if (label.includes('유통')) return 'badge-retail';
+      if (label.includes('노총')) return 'badge-union';
+      return 'badge-law';
+    }
+
+    function isMedia(a, type) {
+      if (a.mediaType === type) return true;
+      const p = a.press || '';
+      if (type === 'labortoday') return p.includes('매일노동뉴스');
+      if (type === 'worklaw') return p.includes('노동법률');
+      return false;
+    }
+
+    function getFilteredArticles() {
+      const q = state.query.trim().toLowerCase();
+      const cutoff7d = shiftDate(state.selectedDate, -6);
+
+      return state.articles.filter(a => {
+        if (state.category === 'scrap') {
+          if (!state.scraps.has(a.id)) return false;
+        } else if (state.category === 'labortoday' || state.category === 'worklaw') {
+          if (!isMedia(a, state.category)) return false;
+          if (state.range === 'day' && a.date !== state.selectedDate) return false;
+          if (state.range === '7d' && (a.date < cutoff7d || a.date > state.selectedDate)) return false;
+        } else {
+          // 전체 / 고용노동부 정책 / 노무 Issue 탭에서는 일반 언론 중심으로 보되, 필요 시 전문지도 포함
+          if (state.range === 'day' && a.date !== state.selectedDate) return false;
+          if (state.range === '7d' && (a.date < cutoff7d || a.date > state.selectedDate)) return false;
+          if (state.category !== 'all' && a.category !== state.category) return false;
+        }
+
+        if (state.tag !== 'all') {
+          const tags = a.tags || [];
+          const hit = tags.includes(state.tag) || a.title.includes(state.tag);
+          if (!hit) return false;
+        }
+
+        if (q) {
+          const haystack = `${a.title} ${a.press} ${(a.tags || []).join(' ')}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderHeadlineCard(a, isMain) {
+      const saved = state.scraps.has(a.id);
+      const catLabel = a.category === 'policy' ? '고용노동부 정책 등' : '노무 Issue';
+      const catClass = a.category === 'policy' ? 'badge-policy' : 'badge-issue';
+      const pBadge = a.priorityBadge
+        ? `<span class="badge ${getPriorityBadgeClass(a.priorityBadge)}">${escapeHtml(a.priorityBadge)}</span>`
+        : '';
+
+      return `
+        <article class="card ${isMain ? 'card-main' : ''}">
+          <div>
+            <div class="card-badges">
+              <div class="badge-group">
+                ${pBadge}
+                <span class="badge ${catClass}">${catLabel}</span>
+              </div>
+              <button class="btn-star ${saved ? 'saved' : ''}" data-star="${escapeHtml(a.id)}" title="스크랩">
+                ${saved ? '★' : '☆'}
+              </button>
+            </div>
+            <h3 class="card-title" style="margin-top:10px;">
+              <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.title)}</a>
+            </h3>
+          </div>
+          <div class="card-meta">
+            <span>${escapeHtml(a.press)} · ${escapeHtml(a.date)} ${escapeHtml(a.time || '')}</span>
+            <div class="card-tags">
+              ${(a.tags || []).map(t => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRow(a) {
+      const saved = state.scraps.has(a.id);
+      const pBadge = a.priorityBadge
+        ? `<span class="badge ${getPriorityBadgeClass(a.priorityBadge)}">${escapeHtml(a.priorityBadge)}</span>`
+        : '';
+      return `
+        <article class="article-row">
+          <div class="article-row-top">
+            <a class="article-row-title" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(a.title)}
+            </a>
+            <button class="btn-star ${saved ? 'saved' : ''}" data-star="${escapeHtml(a.id)}" title="스크랩">
+              ${saved ? '★' : '☆'}
+            </button>
+          </div>
+          <div class="card-meta">
+            <div class="badge-group">
+              ${pBadge}
+              <span>${escapeHtml(a.press)} · ${escapeHtml(a.date)} ${escapeHtml(a.time || '')}</span>
+            </div>
+            <div class="card-tags">
+              ${(a.tags || []).map(t => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      document.getElementById('scrap-count').textContent = state.scraps.size;
+      document.getElementById('date-picker').value = state.selectedDate;
+
+      const list = getFilteredArticles();
+      const area = document.getElementById('content-area');
+
+      if (!list.length) {
+        area.innerHTML = `
+          <div class="empty-state">
+            선택한 조건에 해당하는 기사가 없습니다.<br />
+            상단에서 <strong>최근 7일</strong> 또는 <strong>전체 기간</strong>을 눌러 지난 기사를 확인해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      const priorities = list.filter(a => a.priority);
+      const headlineItems = (state.category === 'all' && priorities.length) ? priorities.slice(0, 3) : [];
+      const headlineIds = new Set(headlineItems.map(a => a.id));
+
+      if (headlineItems.length) {
+        const mainItem = headlineItems[0];
+        const subItems = headlineItems.slice(1);
+        html += `
+          <section class="headline-section">
+            <div class="section-header">
+              <div>
+                <span class="section-title">오늘의 주요 기사</span>
+                <span class="section-en">MAIN HEADLINE</span>
+              </div>
+              <span class="section-count">${headlineItems.length}건</span>
+            </div>
+            <div class="headline-grid" style="${subItems.length ? '' : 'grid-template-columns:1fr;'}">
+              ${renderHeadlineCard(mainItem, true)}
+              ${subItems.length ? `<div class="headline-sub-col">${subItems.map(a => renderHeadlineCard(a, false)).join('')}</div>` : ''}
+            </div>
+          </section>
+        `;
+      }
+
+      const rest = list.filter(a => !headlineIds.has(a.id));
+
+      if (state.category === 'all') {
+        const policyList = rest.filter(a => a.category === 'policy');
+        const issueList = rest.filter(a => a.category === 'issue');
+
+        html += `
+          <section class="columns">
+            <div>
+              <div class="section-header">
+                <span class="section-title">고용노동부 정책 등</span>
+                <span class="section-count">${policyList.length}건</span>
+              </div>
+              <div class="article-list">
+                ${policyList.length ? policyList.map(renderRow).join('') : '<div class="empty-state">해당 기간의 정책 기사가 없습니다.</div>'}
+              </div>
+            </div>
+            <div>
+              <div class="section-header">
+                <span class="section-title">노무 Issue</span>
+                <span class="section-count">${issueList.length}건</span>
+              </div>
+              <div class="article-list">
+                ${issueList.length ? issueList.map(renderRow).join('') : '<div class="empty-state">해당 기간의 노무 이슈 기사가 없습니다.</div>'}
+              </div>
+            </div>
+          </section>
+        `;
+      } else {
+        const titleMap = {
+          policy: '고용노동부 정책 등',
+          issue: '노무 Issue',
+          labortoday: '매일노동뉴스',
+          worklaw: '월간노동법률',
+          scrap: '스크랩함'
+        };
+        const subEn = {
+          labortoday: 'LABOR TODAY',
+          worklaw: 'MONTHLY WORKLAW'
+        };
+        html += `
+          <section class="columns single">
+            <div>
+              <div class="section-header">
+                <div>
+                  <span class="section-title">${titleMap[state.category]}</span>
+                  ${subEn[state.category] ? `<span class="section-en">${subEn[state.category]}</span>` : ''}
+                </div>
+                <span class="section-count">${list.length}건</span>
+              </div>
+              <div class="article-list">
+                ${list.map(renderRow).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      area.innerHTML = html;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    document.getElementById('date-picker').addEventListener('change', e => {
+      if (e.target.value) {
+        state.selectedDate = e.target.value;
+        state.range = 'day';
+        updateRangeButtons();
+        render();
+      }
+    });
+
+    document.getElementById('prev-day').addEventListener('click', () => {
+      state.selectedDate = shiftDate(state.selectedDate, -1);
+      state.range = 'day';
+      updateRangeButtons();
+      render();
+    });
+
+    document.getElementById('next-day').addEventListener('click', () => {
+      state.selectedDate = shiftDate(state.selectedDate, 1);
+      state.range = 'day';
+      updateRangeButtons();
+      render();
+    });
+
+    function updateRangeButtons() {
+      document.querySelectorAll('[data-range]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.range === state.range);
+      });
+    }
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.range = btn.dataset.range;
+        updateRangeButtons();
+        render();
+      });
+    });
+
+    document.getElementById('cat-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      // 전문지 탭은 일일 발행량이 적을 수 있어 '최근 7일'로 자동 전환해 빈 화면 방지
+      if ((state.category === 'labortoday' || state.category === 'worklaw') && state.range === 'day') {
+        state.range = '7d';
+        updateRangeButtons();
+      }
+      document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+
+    document.getElementById('tags-bar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-tag]');
+      if (!btn) return;
+      state.tag = btn.dataset.tag;
+      document.querySelectorAll('[data-tag]').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      state.query = e.target.value;
+      render();
+    });
+
+    document.getElementById('content-area').addEventListener('click', e => {
+      const btn = e.target.closest('[data-star]');
+      if (!btn) return;
+      const id = btn.dataset.star;
+      if (state.scraps.has(id)) state.scraps.delete(id);
+      else state.scraps.add(id);
+      localStorage.setItem('kimoon_scraps', JSON.stringify([...state.scraps]));
+      render();
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const list = getFilteredArticles().slice(0, 15);
+      if (!list.length) return showToast('복사할 기사가 없습니다.');
+      const header = `[기문 Daily Briefing] ${formatKoreanDate(state.selectedDate)}\n\n`;
+      const body = list.map((a, i) => `${i + 1}. ${a.title} (${a.press})\n   ${a.url}`).join('\n');
+      navigator.clipboard.writeText(header + body).then(() => showToast('브리핑 텍스트가 복사되었습니다.'));
+    });
+
+    async function init() {
+      document.getElementById('today-display').textContent = `오늘: ${formatKoreanDate(getTodayKST())}`;
+      try {
+        const res = await fetch(`./news_data.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('데이터 로드 실패');
+        const data = await res.json();
+        state.articles = data.articles || [];
+        document.getElementById('updated-display').textContent = `최근 수집: ${data.updatedAt || '-'}`;
+
+        const hasToday = state.articles.some(a => a.date === state.selectedDate);
+        if (!hasToday && state.articles.length) {
+          state.selectedDate = state.articles[0].date;
+        }
+        render();
+      } catch (err) {
+        document.getElementById('content-area').innerHTML = `
+          <div class="empty-state">
+            뉴스 데이터(<code>news_data.json</code>)를 불러오지 못했습니다.<br />
+            잠시 후 새로고침해 주세요.
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
