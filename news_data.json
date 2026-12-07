@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07 17:11 KST",
-  "totalCount": 84,
+  "updatedAt": "2026-12-07 17:12 KST",
+  "totalCount": 89,
   "articles": [
     {
       "id": "2026-12-07-4685225",
@@ -333,6 +333,20 @@
       ]
     },
     {
+      "id": "2026-12-07-9738353",
+      "title": "[톡톡 체크] 월급은 그대로, 노동시간은 짧게…주 4.5일제의 조건",
+      "press": "https://www.standingout.kr/",
+      "date": "2026-12-07",
+      "time": "10:50",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0yN1FCYWItZWRNSDlsc1pvTF9kMk1weHBQLWN4eUwtaDlhcDlJNW9FR2dVck82LTNxeTNGMDdQbkhWSzRVSHFXVzIxdEQ1RmFmMWlMUm1GRm9KSkNuZTV1SEN5RXVEV2laVUpv?oc=5",
+      "category": "issue",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노무일반"
+      ]
+    },
+    {
       "id": "2026-12-07-5178932",
       "title": "ILO가 우리 임금체계에 영향을 줄까",
       "press": "매일노동뉴스",
@@ -373,6 +387,20 @@
       "tags": [
         "양대노총",
         "노사관계"
+      ]
+    },
+    {
+      "id": "2026-12-06-5036744",
+      "title": "민주노총, 위원장 결선투표 돌입…'사회적 대화' 갈림길",
+      "press": "이데일리",
+      "date": "2026-12-06",
+      "time": "13:14",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQalJRZ0dYMFlmU3BFU194SGo1VEZuOTYtc2tNblJjZnFVQTZ5ZjB4SHozeWxkRGx3dE0yXy1JbjVROVk1RzBXS3lKVU56ZURxWmpFWlVDLUZON1MtYlJndDZXVnhPZkNYSFB4Vks4U2xOX2VTSmlONk0tNXJMRlN2QQ?oc=5",
+      "category": "issue",
+      "priority": true,
+      "priorityBadge": "양대노총 동향",
+      "tags": [
+        "양대노총"
       ]
     },
     {
@@ -463,6 +491,21 @@
       ]
     },
     {
+      "id": "2026-12-05-8368196",
+      "title": "서울버스 통상임금 기준 209시간 근거는…\"기존 노사합의 따라야\"",
+      "press": "연합뉴스",
+      "date": "2026-12-05",
+      "time": "15:10",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE11UTVlOHZkRnltZHVEanU1QkkwZXpaNk5HVmtlR0dnVWdzTUFQUnZOMV9KVHhBV1lpSlJRajZxTkUxOHpJSkxhRVJrLTBGcFVYR0dvMnlJVDdOX1XSAWBBVV95cUxOOUgzOFQwOTNheHJvdTJOY19LSUE3WWwzN1RsTkMtN242b2I1bFlvelluVHNjUDdVVHlYeVUxNmNtb0hmZzV2aVYyVmVGVEFubmhmeDVVRGV4TmRLM1NiWDQ?oc=5",
+      "category": "issue",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노무일반",
+        "통상임금"
+      ]
+    },
+    {
       "id": "2026-12-05-7835498",
       "title": "[고용노동부] 폴리텍 디지털·저탄소 인력 양성 속도 낸다",
       "press": "국가기후위기대응위원회",
@@ -534,6 +577,21 @@
       ]
     },
     {
+      "id": "2026-12-04-6422176",
+      "title": "서울버스 통상임금 기준 209시간…\"1인당 2,776만원 추가\"",
+      "press": "연합뉴스TV",
+      "date": "2026-12-04",
+      "time": "17:54",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5CVFNaYXMyc3A4eGlVRHM4Y0hWaDBWREN4NG1QN1AwdjFHenh4OElueVdNQjFrekw4MW5lTWcxYXI1MU9sYUg3ekIzdkxqY1NsZ3ZSYXo3bE9NRjVXQkoxZ3VqOVZEdDA?oc=5",
+      "category": "issue",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노무일반",
+        "통상임금"
+      ]
+    },
+    {
       "id": "2026-12-04-3245545",
       "title": "개정 노조법 시행 7개월…원·하청 교섭 '무엇을 어디까지' 쟁점으로",
       "press": ":: 위즈경제 ::",
@@ -598,6 +656,21 @@
       "date": "2026-12-04",
       "time": "10:28",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5fdlpJMko5Z2o5SWJQWTFTU1JRX1hlVGgza2F4THBxeWZwa25oLTFnZlg4Z3FtSjVjRnhVR2Jqd1dlRWJNQVE5Z3Iwc0dVYjJIOHJrVVdVakhzamM?oc=5",
+      "category": "issue",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노무일반",
+        "통상임금"
+      ]
+    },
+    {
+      "id": "2026-12-04-8316585",
+      "title": "[2보] 서울버스 통상임금 노조 일부승소…업계 \"8천750억 필요\"",
+      "press": "연합뉴스",
+      "date": "2026-12-04",
+      "time": "10:01",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xRFdWV3paWHZLa041WmF5a2g0YXZxRlFjcnVuOU5JbnZJNzZUUFhNaXJCZExUdGtsNEFBSklxN1VVQUJPWGdmRjNyOHVMdklFMTd4aTg3Y1FHU3PSAWBBVV95cUxPVjBkS0NNZENTcVZQS21Dd3dFYWNCSl95TFZwSjY0UmJKQWxSRjh1TmNIX2kwUlFvNlIwVWc3aVMtR3loQkthMm9OSzRDcW1KQzJSZ1Z1ZTRxM3RsTmZLOU0?oc=5",
       "category": "issue",
       "priority": false,
       "priorityBadge": "",
