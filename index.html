@@ -43,7 +43,7 @@
     a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 24px 20px 64px;
     }
@@ -52,7 +52,7 @@
     .masthead {
       border-top: 3px solid var(--accent);
       border-bottom: 1px solid var(--border-strong);
-      padding: 16px 0 24px;
+      padding: 16px 0 26px;
       margin-bottom: 24px;
     }
 
@@ -112,7 +112,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px 16px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -245,12 +245,12 @@
       align-items: baseline;
       border-bottom: 2px solid var(--border-strong);
       padding-bottom: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-title {
       font-family: 'Noto Serif KR', serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
@@ -269,7 +269,7 @@
     }
 
     /* Main Headline Grid */
-    .headline-section { margin-bottom: 34px; }
+    .headline-section { margin-bottom: 36px; }
 
     .headline-grid {
       display: grid;
@@ -356,7 +356,7 @@
       font-size: 12px;
       color: var(--text-dim);
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .card-tags {
@@ -382,14 +382,17 @@
 
     .btn-star.saved { color: var(--accent); }
 
-    /* Two-column Editorial Layout */
-    .columns {
+    /* 3-Column Bottom Editorial Layout */
+    .columns-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
-    .columns.single { grid-template-columns: 1fr; }
+    .columns-single {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
 
     .article-list {
       display: flex;
@@ -397,7 +400,7 @@
     }
 
     .article-row {
-      padding: 14px 4px;
+      padding: 13px 2px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -410,11 +413,11 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
     }
 
     .article-row-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       line-height: 1.45;
     }
@@ -425,10 +428,10 @@
       background: var(--surface);
       border: 1px dashed var(--border-strong);
       border-radius: 10px;
-      padding: 40px 20px;
+      padding: 32px 16px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .toast {
@@ -449,8 +452,12 @@
 
     .toast.show { opacity: 1; }
 
+    @media (max-width: 1024px) {
+      .columns-3 { grid-template-columns: 1fr; gap: 30px; }
+    }
+
     @media (max-width: 860px) {
-      .headline-grid, .columns { grid-template-columns: 1fr; }
+      .headline-grid { grid-template-columns: 1fr; }
       .tab-divider { display: none; }
     }
   </style>
@@ -488,7 +495,7 @@
       <div class="controls-row">
         <div class="tabs" id="cat-tabs">
           <button class="btn-ghost active" data-cat="all">전체</button>
-          <button class="btn-ghost" data-cat="policy">고용노동부 정책 등</button>
+          <button class="btn-ghost" data-cat="policy">고용노동부 정책</button>
           <button class="btn-ghost" data-cat="issue">노무 Issue</button>
           <span class="tab-divider"></span>
           <button class="btn-ghost media-tab" data-cat="labortoday">매일노동뉴스</button>
@@ -519,6 +526,8 @@
   <div class="toast" id="toast">클립보드에 복사되었습니다.</div>
 
   <script>
+    const MAX_PER_TAB = 5;
+
     const state = {
       articles: [],
       selectedDate: getTodayKST(),
@@ -569,42 +578,31 @@
       return false;
     }
 
-    function getFilteredArticles() {
+    function matchesCommonFilters(a) {
       const q = state.query.trim().toLowerCase();
       const cutoff7d = shiftDate(state.selectedDate, -6);
 
-      return state.articles.filter(a => {
-        if (state.category === 'scrap') {
-          if (!state.scraps.has(a.id)) return false;
-        } else if (state.category === 'labortoday' || state.category === 'worklaw') {
-          if (!isMedia(a, state.category)) return false;
-          if (state.range === 'day' && a.date !== state.selectedDate) return false;
-          if (state.range === '7d' && (a.date < cutoff7d || a.date > state.selectedDate)) return false;
-        } else {
-          // 전체 / 고용노동부 정책 / 노무 Issue 탭에서는 일반 언론 중심으로 보되, 필요 시 전문지도 포함
-          if (state.range === 'day' && a.date !== state.selectedDate) return false;
-          if (state.range === '7d' && (a.date < cutoff7d || a.date > state.selectedDate)) return false;
-          if (state.category !== 'all' && a.category !== state.category) return false;
-        }
+      if (state.category !== 'scrap') {
+        if (state.range === 'day' && a.date !== state.selectedDate) return false;
+        if (state.range === '7d' && (a.date < cutoff7d || a.date > state.selectedDate)) return false;
+      }
 
-        if (state.tag !== 'all') {
-          const tags = a.tags || [];
-          const hit = tags.includes(state.tag) || a.title.includes(state.tag);
-          if (!hit) return false;
-        }
+      if (state.tag !== 'all') {
+        const tags = a.tags || [];
+        const hit = tags.includes(state.tag) || a.title.includes(state.tag);
+        if (!hit) return false;
+      }
 
-        if (q) {
-          const haystack = `${a.title} ${a.press} ${(a.tags || []).join(' ')}`.toLowerCase();
-          if (!haystack.includes(q)) return false;
-        }
-
-        return true;
-      });
+      if (q) {
+        const haystack = `${a.title} ${a.press} ${(a.tags || []).join(' ')}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
     }
 
     function renderHeadlineCard(a, isMain) {
       const saved = state.scraps.has(a.id);
-      const catLabel = a.category === 'policy' ? '고용노동부 정책 등' : '노무 Issue';
+      const catLabel = a.category === 'policy' ? '고용노동부 정책' : '노무 Issue';
       const catClass = a.category === 'policy' ? 'badge-policy' : 'badge-issue';
       const pBadge = a.priorityBadge
         ? `<span class="badge ${getPriorityBadgeClass(a.priorityBadge)}">${escapeHtml(a.priorityBadge)}</span>`
@@ -654,7 +652,7 @@
           <div class="card-meta">
             <div class="badge-group">
               ${pBadge}
-              <span>${escapeHtml(a.press)} · ${escapeHtml(a.date)} ${escapeHtml(a.time || '')}</span>
+              <span>${escapeHtml(a.press)} · ${escapeHtml(a.date)}</span>
             </div>
             <div class="card-tags">
               ${(a.tags || []).map(t => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join('')}
@@ -664,108 +662,158 @@
       `;
     }
 
+    function getDisplaySnapshot() {
+      const base = state.articles.filter(matchesCommonFilters);
+
+      if (state.category === 'all') {
+        const general = base.filter(a => !isMedia(a, 'labortoday') && !isMedia(a, 'worklaw'));
+        const priorities = general.filter(a => a.priority).slice(0, 3);
+        const headlineIds = new Set(priorities.map(a => a.id));
+        const rest = general.filter(a => !headlineIds.has(a.id));
+
+        const policyList = rest.filter(a => a.category === 'policy').slice(0, MAX_PER_TAB);
+        const issueList = rest.filter(a => a.category === 'issue').slice(0, MAX_PER_TAB);
+        // 매일노동뉴스는 선택 일자에 기사가 없으면 최근 7일 범위에서 최대 5건 보충
+        let laborList = base.filter(a => isMedia(a, 'labortoday')).slice(0, MAX_PER_TAB);
+        if (!laborList.length && state.range === 'day' && !state.query.trim() && state.tag === 'all') {
+          const cutoff7d = shiftDate(state.selectedDate, -6);
+          laborList = state.articles
+            .filter(a => isMedia(a, 'labortoday') && a.date >= cutoff7d && a.date <= state.selectedDate)
+            .slice(0, MAX_PER_TAB);
+        }
+        return { mode: 'all', priorities, policyList, issueList, laborList };
+      }
+
+      if (state.category === 'scrap') {
+        return { mode: 'single', list: state.articles.filter(a => state.scraps.has(a.id) && matchesCommonFilters(a)) };
+      }
+
+      if (state.category === 'labortoday' || state.category === 'worklaw') {
+        return { mode: 'single', list: base.filter(a => isMedia(a, state.category)).slice(0, MAX_PER_TAB) };
+      }
+
+      return {
+        mode: 'single',
+        list: base
+          .filter(a => !isMedia(a, 'labortoday') && !isMedia(a, 'worklaw') && a.category === state.category)
+          .slice(0, MAX_PER_TAB)
+      };
+    }
+
     function render() {
       document.getElementById('scrap-count').textContent = state.scraps.size;
       document.getElementById('date-picker').value = state.selectedDate;
 
-      const list = getFilteredArticles();
+      const snap = getDisplaySnapshot();
       const area = document.getElementById('content-area');
 
-      if (!list.length) {
-        area.innerHTML = `
-          <div class="empty-state">
-            선택한 조건에 해당하는 기사가 없습니다.<br />
-            상단에서 <strong>최근 7일</strong> 또는 <strong>전체 기간</strong>을 눌러 지난 기사를 확인해 보세요.
-          </div>
-        `;
-        return;
-      }
+      if (snap.mode === 'all') {
+        const totalVisible = snap.priorities.length + snap.policyList.length + snap.issueList.length + snap.laborList.length;
+        if (!totalVisible) {
+          area.innerHTML = `
+            <div class="empty-state">
+              선택한 조건에 해당하는 기사가 없습니다.<br />
+              상단에서 <strong>최근 7일</strong> 또는 <strong>전체 기간</strong>을 눌러 지난 기사를 확인해 보세요.
+            </div>
+          `;
+          return;
+        }
 
-      let html = '';
-
-      const priorities = list.filter(a => a.priority);
-      const headlineItems = (state.category === 'all' && priorities.length) ? priorities.slice(0, 3) : [];
-      const headlineIds = new Set(headlineItems.map(a => a.id));
-
-      if (headlineItems.length) {
-        const mainItem = headlineItems[0];
-        const subItems = headlineItems.slice(1);
-        html += `
-          <section class="headline-section">
-            <div class="section-header">
-              <div>
-                <span class="section-title">오늘의 주요 기사</span>
-                <span class="section-en">MAIN HEADLINE</span>
+        let html = '';
+        if (snap.priorities.length) {
+          const mainItem = snap.priorities[0];
+          const subItems = snap.priorities.slice(1);
+          html += `
+            <section class="headline-section">
+              <div class="section-header">
+                <div>
+                  <span class="section-title">오늘의 주요 기사</span>
+                  <span class="section-en">MAIN HEADLINE</span>
+                </div>
+                <span class="section-count">${snap.priorities.length}건</span>
               </div>
-              <span class="section-count">${headlineItems.length}건</span>
-            </div>
-            <div class="headline-grid" style="${subItems.length ? '' : 'grid-template-columns:1fr;'}">
-              ${renderHeadlineCard(mainItem, true)}
-              ${subItems.length ? `<div class="headline-sub-col">${subItems.map(a => renderHeadlineCard(a, false)).join('')}</div>` : ''}
-            </div>
-          </section>
-        `;
-      }
-
-      const rest = list.filter(a => !headlineIds.has(a.id));
-
-      if (state.category === 'all') {
-        const policyList = rest.filter(a => a.category === 'policy');
-        const issueList = rest.filter(a => a.category === 'issue');
+              <div class="headline-grid" style="${subItems.length ? '' : 'grid-template-columns:1fr;'}">
+                ${renderHeadlineCard(mainItem, true)}
+                ${subItems.length ? `<div class="headline-sub-col">${subItems.map(a => renderHeadlineCard(a, false)).join('')}</div>` : ''}
+              </div>
+            </section>
+          `;
+        }
 
         html += `
-          <section class="columns">
+          <section class="columns-3">
             <div>
               <div class="section-header">
-                <span class="section-title">고용노동부 정책 등</span>
-                <span class="section-count">${policyList.length}건</span>
+                <span class="section-title">고용노동부 정책</span>
+                <span class="section-count">${snap.policyList.length} / ${MAX_PER_TAB}</span>
               </div>
               <div class="article-list">
-                ${policyList.length ? policyList.map(renderRow).join('') : '<div class="empty-state">해당 기간의 정책 기사가 없습니다.</div>'}
+                ${snap.policyList.length ? snap.policyList.map(renderRow).join('') : '<div class="empty-state">해당 조건의 정책 기사가 없습니다.</div>'}
               </div>
             </div>
             <div>
               <div class="section-header">
                 <span class="section-title">노무 Issue</span>
-                <span class="section-count">${issueList.length}건</span>
+                <span class="section-count">${snap.issueList.length} / ${MAX_PER_TAB}</span>
               </div>
               <div class="article-list">
-                ${issueList.length ? issueList.map(renderRow).join('') : '<div class="empty-state">해당 기간의 노무 이슈 기사가 없습니다.</div>'}
+                ${snap.issueList.length ? snap.issueList.map(renderRow).join('') : '<div class="empty-state">해당 조건의 노무 이슈가 없습니다.</div>'}
               </div>
             </div>
-          </section>
-        `;
-      } else {
-        const titleMap = {
-          policy: '고용노동부 정책 등',
-          issue: '노무 Issue',
-          labortoday: '매일노동뉴스',
-          worklaw: '월간노동법률',
-          scrap: '스크랩함'
-        };
-        const subEn = {
-          labortoday: 'LABOR TODAY',
-          worklaw: 'MONTHLY WORKLAW'
-        };
-        html += `
-          <section class="columns single">
             <div>
               <div class="section-header">
-                <div>
-                  <span class="section-title">${titleMap[state.category]}</span>
-                  ${subEn[state.category] ? `<span class="section-en">${subEn[state.category]}</span>` : ''}
-                </div>
-                <span class="section-count">${list.length}건</span>
+                <span class="section-title">매일노동뉴스</span>
+                <span class="section-count">${snap.laborList.length} / ${MAX_PER_TAB}</span>
               </div>
               <div class="article-list">
-                ${list.map(renderRow).join('')}
+                ${snap.laborList.length ? snap.laborList.map(renderRow).join('') : '<div class="empty-state">최근 매일노동뉴스 기사가 없습니다.</div>'}
               </div>
             </div>
           </section>
         `;
+        area.innerHTML = html;
+        return;
       }
 
-      area.innerHTML = html;
+      if (!snap.list.length) {
+        area.innerHTML = `
+          <div class="empty-state">
+            선택한 조건에 해당하는 기사가 없습니다.<br />
+            상단에서 <strong>최근 7일</strong> 또는 <strong>전체 기간</strong>을 눌러 확인해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      const titleMap = {
+        policy: '고용노동부 정책',
+        issue: '노무 Issue',
+        labortoday: '매일노동뉴스',
+        worklaw: '월간노동법률',
+        scrap: '스크랩함'
+      };
+      const subEn = {
+        labortoday: 'LABOR TODAY',
+        worklaw: 'MONTHLY WORKLAW'
+      };
+      const countText = state.category === 'scrap' ? `${snap.list.length}건` : `${snap.list.length} / ${MAX_PER_TAB}`;
+
+      area.innerHTML = `
+        <section class="columns-single">
+          <div>
+            <div class="section-header">
+              <div>
+                <span class="section-title">${titleMap[state.category]}</span>
+                ${subEn[state.category] ? `<span class="section-en">${subEn[state.category]}</span>` : ''}
+              </div>
+              <span class="section-count">${countText}</span>
+            </div>
+            <div class="article-list">
+              ${snap.list.map(renderRow).join('')}
+            </div>
+          </div>
+        </section>
+      `;
     }
 
     function showToast(msg) {
@@ -773,6 +821,12 @@
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function updateRangeButtons() {
+      document.querySelectorAll('[data-range]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.range === state.range);
+      });
     }
 
     document.getElementById('date-picker').addEventListener('change', e => {
@@ -798,12 +852,6 @@
       render();
     });
 
-    function updateRangeButtons() {
-      document.querySelectorAll('[data-range]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.range === state.range);
-      });
-    }
-
     document.querySelectorAll('[data-range]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.range = btn.dataset.range;
@@ -816,7 +864,6 @@
       const btn = e.target.closest('[data-cat]');
       if (!btn) return;
       state.category = btn.dataset.cat;
-      // 전문지 탭은 일일 발행량이 적을 수 있어 '최근 7일'로 자동 전환해 빈 화면 방지
       if ((state.category === 'labortoday' || state.category === 'worklaw') && state.range === 'day') {
         state.range = '7d';
         updateRangeButtons();
@@ -849,7 +896,10 @@
     });
 
     document.getElementById('copy-btn').addEventListener('click', () => {
-      const list = getFilteredArticles().slice(0, 15);
+      const snap = getDisplaySnapshot();
+      const list = snap.mode === 'all'
+        ? [...snap.priorities, ...snap.policyList, ...snap.issueList, ...snap.laborList]
+        : snap.list;
       if (!list.length) return showToast('복사할 기사가 없습니다.');
       const header = `[기문 Daily Briefing] ${formatKoreanDate(state.selectedDate)}\n\n`;
       const body = list.map((a, i) => `${i + 1}. ${a.title} (${a.press})\n   ${a.url}`).join('\n');
