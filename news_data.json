@@ -1,9 +1,56 @@
 {
-  "updatedAt": "2026-12-15 15:13 KST",
-  "totalCount": 215,
+  "updatedAt": "2026-12-16 08:43 KST",
+  "totalCount": 225,
   "articles": [
     {
-      "id": "2026-12-15-6653550",
+      "id": "2026-12-16-6607032",
+      "title": "[노무톡톡] 관계, 괴롭힘 그리고 인간의 감정",
+      "press": "세정일보",
+      "date": "2026-12-16",
+      "time": "07:27",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGZXVmZk85WjVLUEx3blpHYmpHcENod05aVGxzelFiTTJRdmc0UXB5aDR1aklKbHRkT25jdEQtd3pIZUJxYVN1bGxZS0RiY013SmJSQVQzVGxPOVFUYnZmd0ZVQzYzRV9CaVk4dA?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "임금·통상임금",
+        "해고·징계"
+      ]
+    },
+    {
+      "id": "2026-12-16-361027",
+      "title": "충북교육청, 충북교육청노동조합과 노사협의회 협약 체결",
+      "press": "메가충청뉴스",
+      "date": "2026-12-16",
+      "time": "06:17",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41MlB3MWtuNjNnYkpoRy11aHFuY3FvZTE4U0s1bnd2b0hIbWI0RTc2TXJYRnR6V2NUc05BbGpYZTRYNUZEYnZJZzIwOXducDNvbWVTTDFtLUM4NjdoNHB2aDNVcVo3Vko2NktwMw?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "임금·통상임금",
+        "노사·교섭"
+      ]
+    },
+    {
+      "id": "2026-12-15-7800150",
+      "title": "‘근로기준법’ 대신 ‘일하는 사람 기본법’ 우선 입법 논의에 반발...“우리는 ‘나중에’를 너무 많이 들었다”",
+      "press": "에브리뉴스 EveryNews",
+      "date": "2026-12-15",
+      "time": "15:24",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBOWk81YkZ4VTNVcVhFLXN1LVB2VnNPYzJ1THdNMHdPc1k1RmZFdFBIRTV0QW9fNHhZOC1YT1RZZ3g1aFQ4emNCUFJhZDVrOWR5ZU1leTVya2dkMGE4WURNNy1tWHZYUkhja3RsUzN3?oc=5",
+      "category": "policy",
+      "mediaType": "general",
+      "priority": true,
+      "priorityBadge": "법령 발의·논의",
+      "tags": [
+        "법령·발의"
+      ]
+    },
+    {
+      "id": "2026-12-15-8591444",
       "title": "건설노동자 휴일·연차수당, 공사비에 따로 명시···개정안 발의",
       "press": "참여와혁신",
       "date": "2026-12-15",
@@ -20,7 +67,7 @@
       ]
     },
     {
-      "id": "2026-12-15-9903522",
+      "id": "2026-12-15-3595955",
       "title": "재계 정년연장 반대에 노동계 “연내 입법”",
       "press": "매일노동뉴스",
       "date": "2026-12-15",
@@ -36,7 +83,101 @@
       ]
     },
     {
-      "id": "2026-12-15-5198041",
+      "id": "2026-12-15-7745729",
+      "title": "조선업 노사정 협의체 첫 합의 무산… 노조 내부 갈등 표출",
+      "press": "Chosunbiz",
+      "date": "2026-12-15",
+      "time": "19:42",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRlREbHBJR2xBOGY3RG5IaDRTSDVUZmtqamlNbXF4NXFYQzVpTlVyVzJxQXc3TGpYRGNha3VvT2dkQkp0STI5d2gwZUtjaG11YzNVcmJtUHNKWkk4VDFxSVY4b0JrQXhYdHVtdmg1cEEtQ0RCelY3NGotcVdGVV9IaHVlYjDSAZgBQVVfeXFMUHUxMktsMkRHejU1QlFtelZQNlR2MFhkS3FHU1ZmYXlfVW1RQm5HdDluSHNuSlZkQURiOFZLVnJjeE5TdUpwSGFNak1xbFhXX0tVNzFyUFlQak5iaUpnWC1ZQlhkV1l6MG95bUcyZXBaaFhwWnh4aEZZWnFONmRybzZaOElqekJnazVyeU1YYnlCV1E0NnJrQ2c?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "임금·통상임금",
+        "노사·교섭"
+      ]
+    },
+    {
+      "id": "2026-12-15-6720952",
+      "title": "직장내 괴롭힘 피해자에게 되레 ‘사과’요구한 구청…인권위 권고도 ‘무시’",
+      "press": "문화일보",
+      "date": "2026-12-15",
+      "time": "17:22",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8wUjdVOVlCMkdzR0FYZWlQN3pVY3ZpWUhkalhlbHZNUHNSbF9uQ01lUVlyWmdoWGpJcmIwdGNNTF9jeHZhbWdDZGRuMEJQVWxN?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "임금·통상임금",
+        "해고·징계"
+      ]
+    },
+    {
+      "id": "2026-12-15-2184976",
+      "title": "'심야 소집' DL 회장, 직장내괴롭힘 인정돼도 과태료 그칠 듯",
+      "press": "이데일리",
+      "date": "2026-12-15",
+      "time": "16:42",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTGstZ3I0bl92T3Y3ME5PMUh1STBCVlVSVFp1QWVIN0Z1Wm1YR2V1dmsxd1FzdmhuMVc2VGRMYVRYSzZWUTNKejZlMElKdTlEX3Q4ZXZBSDhuOVNJQXpROUE1bDM5dXpWYW9TdnZGS29zSkJJSzZGRHo4a0hQOGU3WA?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "임금·통상임금",
+        "해고·징계"
+      ]
+    },
+    {
+      "id": "2026-12-15-144012",
+      "title": "[LAW투데이] 직장 내 괴롭힘 금지 7년... 대한민국 일터 달라졌을까",
+      "press": "법률방송뉴스",
+      "date": "2026-12-15",
+      "time": "16:34",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9TdGZuYmlvS1VHWnZsLUlQY3BLU3laLWVNVU84YkprVVJueEFtbXVGcWVNSkRUUzVNUVJNMnFGVUhqTVFBQ01HdkJDRkRrTnVBWEx3VkdNVkxJYWhZc1I4VnBHcVo?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "임금·통상임금",
+        "해고·징계"
+      ]
+    },
+    {
+      "id": "2026-12-15-4573010",
+      "title": "노사발전재단, ‘2026년 지역사회공헌 인정제’ 인정기관 선정 : 네이버 블로그",
+      "press": "Howl.Link",
+      "date": "2026-12-15",
+      "time": "15:33",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE8yekhKWHdzVmlacjBMd0p4REdnbFpnRTFCUzdNV1ZicmJWcW5MSS1wVnE5V0prZXcxYVlR?oc=5",
+      "category": "policy",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "고용노동부"
+      ]
+    },
+    {
+      "id": "2026-12-15-6743586",
+      "title": "65세 정년연장에 공공기관 청년 의무고용 '화두', 신규채용 압박 거세진다",
+      "press": "비즈니스포스트",
+      "date": "2026-12-15",
+      "time": "15:28",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5yNjl1QVdZZkNWZ29yajItTDdFcHF1Q3Z5OU5ob1ZXRWdhTTYxS0Z5WDFYeVQybUppUFE4QzFIX0pSU3ZtV3BmcmhlaFZHYU9ZOTV6MjRXNGtsbFhEblpXcmlEalUxWjBwSXlJUnZXOGhNa1k?oc=5",
+      "category": "policy",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "고용노동부"
+      ]
+    },
+    {
+      "id": "2026-12-15-869218",
       "title": "\"주 52시간보다 더 일하고 싶다\"...스타트업 직원들이 원하는 근무방식",
       "press": "파이낸셜뉴스",
       "date": "2026-12-15",
@@ -51,7 +192,7 @@
       ]
     },
     {
-      "id": "2026-12-15-6389262",
+      "id": "2026-12-15-4669192",
       "title": "학교비정규직 농성 돌입 “교육감이 직접 해결해야”",
       "press": "매일노동뉴스",
       "date": "2026-12-15",
@@ -66,7 +207,7 @@
       ]
     },
     {
-      "id": "2026-12-15-9177045",
+      "id": "2026-12-15-8030331",
       "title": "[금주의 노동뉴스 브리핑] 수당 대신 휴가 주려면 서면 합의…한화오션은 교섭, 부평구는 고용 쟁점",
       "press": "아웃소싱타임스",
       "date": "2026-12-15",
@@ -99,27 +240,12 @@
       ]
     },
     {
-      "id": "2026-12-15-3789973",
-      "title": "“정년 연장, 근로자·퇴직자에 도움” 주장에…경제 6단체 “청년 일자리 뺏는다”",
-      "press": "중앙일보",
-      "date": "2026-12-15",
-      "time": "00:02",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1pSGkyZXN5TDU1bDZVLVJTVVpDU3ZZVzhmSTlMUHc1N0h0eEtycHZoeThPTTRMM2dUd0llRDNoN2YyRXJ4ZV91NEVtcG1xWFJ5TFN2b1Nn?oc=5",
-      "category": "issue",
-      "mediaType": "general",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "임금·통상임금"
-      ]
-    },
-    {
-      "id": "2026-12-14-2622245",
-      "title": "한국노총, 정년 65세 연내 입법 촉구…국민 70% 찬성",
-      "press": "스페셜경제",
+      "id": "2026-12-14-8656371",
+      "title": "한국노총 \"정년연장, 경제적 합리성·국민적 공감대 확인…연내 입법해야\"",
+      "press": "파이낸셜뉴스",
       "date": "2026-12-14",
-      "time": "14:52",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ETUFlRk05T3FFYVhWSm1lX3AtUGJNS3NUTXZ5SlBfbEFra1BOOFFUdS1qVUxJVEF6NThuNUJiZExZY1A1Mi1TUjVZZnNrNUZqMnZTVU9VQVF1Y0V4UmlQOXhLX0JwVW9naEpQcQ?oc=5",
+      "time": "11:24",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01c1JwNlV2bURWYjYtX3FfREtHcGk3a0JBWXdYQXFDazBEZXhpRzF3VkE2eFRkNEN1cE9NQkppLWFTUFo1NmdlaTlJRXU3UUczZFpacEdpanJzdw?oc=5",
       "category": "issue",
       "mediaType": "general",
       "priority": true,
@@ -130,7 +256,7 @@
       ]
     },
     {
-      "id": "2026-12-14-7018847",
+      "id": "2026-12-14-4192038",
       "title": "3연임 양경수 민주노총 위원장, 사회적 대화 재추진 공식화",
       "press": "매일노동뉴스",
       "date": "2026-12-14",
@@ -145,7 +271,7 @@
       ]
     },
     {
-      "id": "2026-12-14-8865209",
+      "id": "2026-12-14-7437780",
       "title": "민주노총 직선제와 노조 민주주의는 비례하는가",
       "press": "매일노동뉴스",
       "date": "2026-12-14",
@@ -172,6 +298,7 @@
       "priority": false,
       "priorityBadge": "",
       "tags": [
+        "노사·교섭",
         "고용노동부"
       ]
     },
@@ -187,13 +314,12 @@
       "priority": false,
       "priorityBadge": "",
       "tags": [
-        "임금·통상임금",
-        "해고·징계",
-        "노사·교섭"
+        "노사·교섭",
+        "해고·징계"
       ]
     },
     {
-      "id": "2026-12-14-2686498",
+      "id": "2026-12-14-3333275",
       "title": "인사권자 갑질도 회사가 조사…직장 내 괴롭힘 ‘셀프 조사’ 한계",
       "press": "아시아투데이",
       "date": "2026-12-14",
@@ -225,7 +351,7 @@
       ]
     },
     {
-      "id": "2026-12-14-2997444",
+      "id": "2026-12-14-1196497",
       "title": "지자체, 반도체클러스터 유치에 사활…‘주52시간 예외’ 논의는 제자리",
       "press": "대한경제",
       "date": "2026-12-14",
@@ -252,27 +378,12 @@
       "priority": false,
       "priorityBadge": "",
       "tags": [
-        "고용노동부",
+        "노사·교섭",
         "근로시간·휴일"
       ]
     },
     {
-      "id": "2026-12-14-4344027",
-      "title": "직장갑질 119, ‘일하는 사람 기본법’ 추진에 “실질 권리 증진 없이 형식과 외관만 챙기는 정부”",
-      "press": "에브리뉴스 EveryNews",
-      "date": "2026-12-14",
-      "time": "16:01",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9PMXdJOU05SWNNZ21UV3hncVhlZHpDM2RKRmdxbjZHWHJmYXVITktMenpySmxDRWVqM2lXbEdhRHdwa1E1eVBUX0xnN25qck9hZC1EclllWWpwbUg1UGt2N0VfQ09rd3g0djFiRjV3?oc=5",
-      "category": "policy",
-      "mediaType": "general",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "법령·발의"
-      ]
-    },
-    {
-      "id": "2026-12-14-9377386",
+      "id": "2026-12-14-6149999",
       "title": "삼성중공업노조, 노동부에 ‘공짜노동’ 근로감독 청원",
       "press": "경남도민일보",
       "date": "2026-12-14",
@@ -331,23 +442,7 @@
       "priority": false,
       "priorityBadge": "",
       "tags": [
-        "임금·통상임금",
-        "해고·징계"
-      ]
-    },
-    {
-      "id": "2026-12-14-69820",
-      "title": "‘직장 내 괴롭힘’ 인권위 시정 권고에도…구청 “일부만 수용”",
-      "press": "경향신문",
-      "date": "2026-12-14",
-      "time": "12:00",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5TDBTa2pIWll0QVJ0eFZXc3ZsT19VZGx2bkdFcDlqcmphb0dWcHpVdmoyVW5vb3VsVkFmd2VVb3ZfWEJZdDBhWmd3NWtzZVczRjl2MmFFWnVDUQ?oc=5",
-      "category": "issue",
-      "mediaType": "general",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "임금·통상임금",
+        "노사·교섭",
         "해고·징계"
       ]
     },
@@ -367,7 +462,7 @@
       ]
     },
     {
-      "id": "2026-12-14-4568679",
+      "id": "2026-12-14-8200215",
       "title": "노사발전재단, 'AI 윤리 준수기관 확인마크' 획득",
       "press": "서울Pn",
       "date": "2026-12-14",
@@ -382,7 +477,22 @@
       ]
     },
     {
-      "id": "2026-12-14-2484232",
+      "id": "2026-12-14-5306822",
+      "title": "매달 받는 복지포인트도 임금인가요",
+      "press": "매일노동뉴스",
+      "date": "2026-12-14",
+      "time": "06:30",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBMS2x0T29zcEw0QXVPWUtWcFJIZG12ZE9qa2JYVVk1WkZ2cFdDekNRbzR5dmR4THV0ZENmbHFYemY2bk52Z2JldmpWdWlKdVBxR1dsYm1LMFdaeW9PdVJCTXBRZnFKcnJwaDVrTm9kUUw?oc=5",
+      "category": "issue",
+      "mediaType": "labortoday",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "임금·통상임금"
+      ]
+    },
+    {
+      "id": "2026-12-14-2219954",
       "title": "[단독] 크린토피아 세탁공장 여성만 저임금, 법원 “성차별”",
       "press": "매일노동뉴스",
       "date": "2026-12-14",
@@ -397,67 +507,7 @@
       ]
     },
     {
-      "id": "2026-12-14-4793369",
-      "title": "[단독-최대 800만원 삭감] 도로공사 현장지원직의 서러운 임금피크제",
-      "press": "매일노동뉴스",
-      "date": "2026-12-14",
-      "time": "06:30",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wbWdWYTdQTmdibHpGWHkwS2Q2eHdqakRMcEh6RjJSUzFtbTBTTEM0Q3NrQVpsXzdaYWZiWGR1SDBIYXhmYmQ1dEcydHBtVU9IMEhLaUUzckp1SkNDcmpqMjNHdlhLdWd5RF9OSmdWRWU?oc=5",
-      "category": "issue",
-      "mediaType": "labortoday",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "임금·통상임금"
-      ]
-    },
-    {
-      "id": "2026-12-14-7095794",
-      "title": "직장인 5명 중 1명 “회사서 구조조정 추진 중”",
-      "press": "매일노동뉴스",
-      "date": "2026-12-14",
-      "time": "06:30",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UQWdOZkpBcWZHSk1INzFYTENiNWI2ZXQ4YnB3emdVcmFaY3YzRktvU3o1Rzkzc3hEZEE2Y21VZDRJalR6THQ4WVBkWWFMOTRHcUVrQ24wSFlfMmpjNEd6bmg3SG9jTi1YZXBqa2xUTGY?oc=5",
-      "category": "issue",
-      "mediaType": "labortoday",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "노사·교섭"
-      ]
-    },
-    {
-      "id": "2026-12-14-7261612",
-      "title": "[학교 안전 강화한다더니] ‘버팀목’ 배움터지킴이는 오늘도 ‘자원봉사’",
-      "press": "매일노동뉴스",
-      "date": "2026-12-14",
-      "time": "06:30",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5CZmZRTjdHYXItNkNocmoyLTVtTS1mUFBndWJCN2JLZU5iQnBTQzJGUmxiUXFNX3M2Zm5EOVh2LTdiakRSVGY0U3BwU0RUMG1TdExjMm5hcl9OSTZEdGpCOThUUVJ1alZjN0N0V2FyNDE?oc=5",
-      "category": "issue",
-      "mediaType": "labortoday",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "노사·교섭"
-      ]
-    },
-    {
-      "id": "2026-12-14-3606550",
-      "title": "노동부, 위험성평가 안내서 3년 만에 전면 개정",
-      "press": "매일노동뉴스",
-      "date": "2026-12-14",
-      "time": "06:30",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE41WGR1alpNVGJuM0NodkZiaGZhVVcwdmJvcU1LNHZra2lRaW1IVFNOM3UxWDNJdzhTcXpIeWpTeFFvdkkySHFpRlc0VGhYbmRyWTF1ZlNiNlUxYllJNGVjYnhsT2MwU2lBT2JmNVRGTGY?oc=5",
-      "category": "policy",
-      "mediaType": "labortoday",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "고용노동부"
-      ]
-    },
-    {
-      "id": "2026-12-14-5650728",
+      "id": "2026-12-14-7308890",
       "title": "내년 교섭의제 ‘AI 도입시 노조 참여권’ 뜰까",
       "press": "매일노동뉴스",
       "date": "2026-12-14",
@@ -472,19 +522,63 @@
       ]
     },
     {
-      "id": "2026-12-14-7004540",
-      "title": "매달 받는 복지포인트도 임금인가요",
+      "id": "2026-12-14-6096582",
+      "title": "[단독-최대 800만원 삭감] 도로공사 현장지원직의 서러운 임금피크제",
       "press": "매일노동뉴스",
       "date": "2026-12-14",
       "time": "06:30",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBMS2x0T29zcEw0QXVPWUtWcFJIZG12ZE9qa2JYVVk1WkZ2cFdDekNRbzR5dmR4THV0ZENmbHFYemY2bk52Z2JldmpWdWlKdVBxR1dsYm1LMFdaeW9PdVJCTXBRZnFKcnJwaDVrTm9kUUw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8wbWdWYTdQTmdibHpGWHkwS2Q2eHdqakRMcEh6RjJSUzFtbTBTTEM0Q3NrQVpsXzdaYWZiWGR1SDBIYXhmYmQ1dEcydHBtVU9IMEhLaUUzckp1SkNDcmpqMjNHdlhLdWd5RF9OSmdWRWU?oc=5",
       "category": "issue",
       "mediaType": "labortoday",
       "priority": false,
       "priorityBadge": "",
       "tags": [
-        "노사·교섭",
         "임금·통상임금"
+      ]
+    },
+    {
+      "id": "2026-12-14-429792",
+      "title": "직장인 5명 중 1명 “회사서 구조조정 추진 중”",
+      "press": "매일노동뉴스",
+      "date": "2026-12-14",
+      "time": "06:30",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UQWdOZkpBcWZHSk1INzFYTENiNWI2ZXQ4YnB3emdVcmFaY3YzRktvU3o1Rzkzc3hEZEE2Y21VZDRJalR6THQ4WVBkWWFMOTRHcUVrQ24wSFlfMmpjNEd6bmg3SG9jTi1YZXBqa2xUTGY?oc=5",
+      "category": "issue",
+      "mediaType": "labortoday",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노사·교섭"
+      ]
+    },
+    {
+      "id": "2026-12-14-537578",
+      "title": "[학교 안전 강화한다더니] ‘버팀목’ 배움터지킴이는 오늘도 ‘자원봉사’",
+      "press": "매일노동뉴스",
+      "date": "2026-12-14",
+      "time": "06:30",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5CZmZRTjdHYXItNkNocmoyLTVtTS1mUFBndWJCN2JLZU5iQnBTQzJGUmxiUXFNX3M2Zm5EOVh2LTdiakRSVGY0U3BwU0RUMG1TdExjMm5hcl9OSTZEdGpCOThUUVJ1alZjN0N0V2FyNDE?oc=5",
+      "category": "issue",
+      "mediaType": "labortoday",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노사·교섭"
+      ]
+    },
+    {
+      "id": "2026-12-14-5278323",
+      "title": "노동부, 위험성평가 안내서 3년 만에 전면 개정",
+      "press": "매일노동뉴스",
+      "date": "2026-12-14",
+      "time": "06:30",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE41WGR1alpNVGJuM0NodkZiaGZhVVcwdmJvcU1LNHZra2lRaW1IVFNOM3UxWDNJdzhTcXpIeWpTeFFvdkkySHFpRlc0VGhYbmRyWTF1ZlNiNlUxYllJNGVjYnhsT2MwU2lBT2JmNVRGTGY?oc=5",
+      "category": "policy",
+      "mediaType": "labortoday",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "고용노동부"
       ]
     },
     {
@@ -501,6 +595,21 @@
       "tags": [
         "노사·교섭",
         "해고·징계"
+      ]
+    },
+    {
+      "id": "2026-12-13-8375136",
+      "title": "정년 뒤 계속 고용하면 월 30만원…비수도권 40만원",
+      "press": "제주교통복지신문",
+      "date": "2026-12-13",
+      "time": "11:14",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZQ0o2eFFZV3FpaUFQSlJqYUNvdWlnMVkyUVNKV25USnVmNVlaVV9wV1dvRjdsUkgzZERVblNwX19QRDFWMy1Bd2RLN3VYQTBxRTY0NHdjTU1LUVNEUmlzVQ?oc=5",
+      "category": "policy",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "고용노동부"
       ]
     },
     {
@@ -568,7 +677,7 @@
       ]
     },
     {
-      "id": "2026-12-11-8596799",
+      "id": "2026-12-11-8719122",
       "title": "주말에 문 여니 온라인 소비가 움직여…KDI “대형마트 의무휴업, 평일 전환 검토해야”",
       "press": ":: 위즈경제 ::",
       "date": "2026-12-11",
@@ -584,7 +693,7 @@
       ]
     },
     {
-      "id": "2026-12-11-6942957",
+      "id": "2026-12-11-8710567",
       "title": "민주노총 사회적대화 본격 참여... 경사노위 돌아올까",
       "press": "매일경제 마켓",
       "date": "2026-12-11",
@@ -595,7 +704,6 @@
       "priority": true,
       "priorityBadge": "양대노총 동향",
       "tags": [
-        "노사·교섭",
         "양대노총"
       ]
     },
@@ -661,7 +769,7 @@
       ]
     },
     {
-      "id": "2026-12-11-330232",
+      "id": "2026-12-11-4453955",
       "title": "금속노조 한화오션지회, 조직형태 변경 부결",
       "press": "매일노동뉴스",
       "date": "2026-12-11",
@@ -676,7 +784,7 @@
       ]
     },
     {
-      "id": "2026-12-11-1446553",
+      "id": "2026-12-11-7978471",
       "title": "노동부, ‘장애인 육아휴직 사용 시 고용부담금 부과’ 개선 검토",
       "press": "에이블뉴스",
       "date": "2026-12-11",
@@ -691,7 +799,7 @@
       ]
     },
     {
-      "id": "2026-12-11-6793863",
+      "id": "2026-12-11-5398463",
       "title": "[단독] 대한적십자사 새 회장에 이재정 전 통일부 장관 선출",
       "press": "매일노동뉴스",
       "date": "2026-12-11",
@@ -706,7 +814,7 @@
       ]
     },
     {
-      "id": "2026-12-11-1348260",
+      "id": "2026-12-11-5126172",
       "title": "개정 노조법 시행 7개월…원·하청 교섭 '무엇을 어디까지' 쟁점으로",
       "press": ":: 위즈경제 ::",
       "date": "2026-12-11",
@@ -722,22 +830,7 @@
       ]
     },
     {
-      "id": "2026-12-11-3082874",
-      "title": "20만원 벌려 14시간 봉제, 단가 올려야 노동시간 줄인다",
-      "press": "매일노동뉴스",
-      "date": "2026-12-11",
-      "time": "17:00",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lRDJUVWdqdVFMZktBV1RURWlBT2huOEwxU2FzbFJRbTRlQ2RSdEMtUmlVbE9aOEhTbXFhRnptanhpbVZwblRZQWVqblJYb2JWUk1Jbkpkd0tyMERIUXFoczc4UjVWRTZreVZDMG1KQy0?oc=5",
-      "category": "issue",
-      "mediaType": "labortoday",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "노사·교섭"
-      ]
-    },
-    {
-      "id": "2026-12-11-5298948",
+      "id": "2026-12-11-7154648",
       "title": "반차 써도 ‘30분 휴게시간’ 없이 바로 퇴근",
       "press": "매일노동뉴스",
       "date": "2026-12-11",
@@ -752,12 +845,27 @@
       ]
     },
     {
-      "id": "2026-12-11-3963240",
+      "id": "2026-12-11-2061679",
       "title": "정년이란 무엇인가",
       "press": "매일노동뉴스",
       "date": "2026-12-11",
       "time": "17:00",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92d1R2cWsxQi1Gaks2T05TREx2LVFJbkJ0akZFT2E0R2xJSTlqY3I5UVdpYVV0UTBXZVIwYW9SdGIxblFhWVloLThUbl9KWDZTZzJjOHg3QkV6eXB4QXhveUMyNEZJOW5pMjRja0xaV0Y?oc=5",
+      "category": "issue",
+      "mediaType": "labortoday",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노사·교섭"
+      ]
+    },
+    {
+      "id": "2026-12-11-3082874",
+      "title": "20만원 벌려 14시간 봉제, 단가 올려야 노동시간 줄인다",
+      "press": "매일노동뉴스",
+      "date": "2026-12-11",
+      "time": "17:00",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5lRDJUVWdqdVFMZktBV1RURWlBT2huOEwxU2FzbFJRbTRlQ2RSdEMtUmlVbE9aOEhTbXFhRnptanhpbVZwblRZQWVqblJYb2JWUk1Jbkpkd0tyMERIUXFoczc4UjVWRTZreVZDMG1KQy0?oc=5",
       "category": "issue",
       "mediaType": "labortoday",
       "priority": false,
@@ -829,6 +937,21 @@
       ]
     },
     {
+      "id": "2026-12-11-9993423",
+      "title": "이 대통령 “정년연장 관련 청년 목소리 반영해야”",
+      "press": "매일노동뉴스",
+      "date": "2026-12-11",
+      "time": "06:30",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5DVGUyZGZyLVExYVpTNjRtcDA1ZG9EVzF4dmUtbW5Scm44bWlXNURJUnNOaGZCd0lnN2hneV9YMkZEU0QyaWNRVnpFVDJBd0xjYzF5VTlLZk1CbnlMa0tRblBCeGJ6dVdOSDhQbmkxRlQ?oc=5",
+      "category": "issue",
+      "mediaType": "labortoday",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "노사·교섭"
+      ]
+    },
+    {
       "id": "2026-12-11-5460058",
       "title": "‘파업 철회에도 직장폐쇄’ 독일계 물류기업",
       "press": "매일노동뉴스",
@@ -850,21 +973,6 @@
       "date": "2026-12-11",
       "time": "06:30",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5OVXlBQTh2LUtVdXNNdldfYjhWa2swSUFpYlN1Y28wZU8wb3FhTXVSMDJjOVFBYUc2OUpVZDliUmdIRFR0VkxLS3dJVGFrRUlvV0hPWnBsSG1ENEVZeGdzQlhYRVVydDRqR2R1V0lNZHk?oc=5",
-      "category": "issue",
-      "mediaType": "labortoday",
-      "priority": false,
-      "priorityBadge": "",
-      "tags": [
-        "노사·교섭"
-      ]
-    },
-    {
-      "id": "2026-12-11-3402784",
-      "title": "이 대통령 “정년연장 관련 청년 목소리 반영해야”",
-      "press": "매일노동뉴스",
-      "date": "2026-12-11",
-      "time": "06:30",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5DVGUyZGZyLVExYVpTNjRtcDA1ZG9EVzF4dmUtbW5Scm44bWlXNURJUnNOaGZCd0lnN2hneV9YMkZEU0QyaWNRVnpFVDJBd0xjYzF5VTlLZk1CbnlMa0tRblBCeGJ6dVdOSDhQbmkxRlQ?oc=5",
       "category": "issue",
       "mediaType": "labortoday",
       "priority": false,
@@ -917,6 +1025,7 @@
       "priority": true,
       "priorityBadge": "양대노총 동향",
       "tags": [
+        "노사·교섭",
         "양대노총",
         "법령·발의"
       ]
@@ -953,7 +1062,7 @@
       ]
     },
     {
-      "id": "2026-12-10-349452",
+      "id": "2026-12-10-5697919",
       "title": "노동법 밖의 노동자들-일하는 사람 기본법 발의에 부쳐",
       "press": "incheonin.com",
       "date": "2026-12-10",
@@ -1142,7 +1251,7 @@
       ]
     },
     {
-      "id": "2026-12-10-3046452",
+      "id": "2026-12-10-7557333",
       "title": "물량 몰리면 대책없이 법정 연장근로 ‘초과’",
       "press": "매일노동뉴스",
       "date": "2026-12-10",
@@ -1158,7 +1267,7 @@
       ]
     },
     {
-      "id": "2026-12-10-6866771",
+      "id": "2026-12-10-2818098",
       "title": "[차별하고, 금지하고] 조선소에는 닿지 않는 이주노동자 노동인권",
       "press": "매일노동뉴스",
       "date": "2026-12-10",
@@ -1173,7 +1282,7 @@
       ]
     },
     {
-      "id": "2026-12-09-8653554",
+      "id": "2026-12-09-4937880",
       "title": "JDC, 6만 조합원 공공산업노조연맹과 면세점 이용 활성화 협약",
       "press": "뉴스1",
       "date": "2026-12-09",
@@ -1221,12 +1330,12 @@
       ]
     },
     {
-      "id": "2026-12-09-9278036",
+      "id": "2026-12-09-110332",
       "title": "4시간 근무시 바로 퇴근 가능...근로기준법 시행",
-      "press": "매일경제",
+      "press": "매일경제 마켓",
       "date": "2026-12-09",
       "time": "18:43",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0wOGRteUhjVGdzb2FZTzdna0RKNVJNTjF5QUhRRkhBQXNhWEZxVGF5X1M2SkF4TE9YRjc5SjJJUE13dXZrWjZ0VFpqbW5ZbndrR0hLbQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9pVnN5aml4ZWstUDZuM0FLRzhDZDAzdUh3bTRteGZ3OHlGX3luNXJPbkZsLVVyeVk3VzByMVZ4dUQ0YTlkM0xrb1RlWVhnckhPOXc?oc=5",
       "category": "policy",
       "mediaType": "general",
       "priority": false,
@@ -1252,7 +1361,7 @@
       ]
     },
     {
-      "id": "2026-12-09-4672360",
+      "id": "2026-12-09-2378601",
       "title": "(설명) 동아일보, \"KDI 주52시간 도입후 제조업 매출 14%-정규직 고용 8% 감소\" 기사 관련",
       "press": "대한민국 정책브리핑",
       "date": "2026-12-09",
@@ -1407,7 +1516,7 @@
       ]
     },
     {
-      "id": "2026-12-09-514879",
+      "id": "2026-12-09-9588962",
       "title": "[단독] 같은 진정 사건, 다른 결과통지서 보낸 노동청",
       "press": "매일노동뉴스",
       "date": "2026-12-09",
@@ -1585,7 +1694,6 @@
       "priority": true,
       "priorityBadge": "법령 발의·논의",
       "tags": [
-        "법령·발의",
         "노사·교섭"
       ]
     },
@@ -1667,7 +1775,7 @@
       ]
     },
     {
-      "id": "2026-12-08-8803837",
+      "id": "2026-12-08-2244447",
       "title": "제주노동위, 개정 노동조합법 '복잡해진 분쟁' 효율적 해결방안 모색",
       "press": "헤드라인제주",
       "date": "2026-12-08",
@@ -1723,6 +1831,7 @@
       "priority": false,
       "priorityBadge": "",
       "tags": [
+        "노사·교섭",
         "고용노동부"
       ]
     },
@@ -1835,7 +1944,7 @@
       ]
     },
     {
-      "id": "2026-12-08-1041919",
+      "id": "2026-12-08-35186",
       "title": "[단독] ‘메디큐브’ 에이피알, 노동자 불법파견 정황",
       "press": "매일노동뉴스",
       "date": "2026-12-08",
@@ -1923,7 +2032,7 @@
       "priority": false,
       "priorityBadge": "",
       "tags": [
-        "고용노동부"
+        "노사·교섭"
       ]
     },
     {
@@ -1943,7 +2052,7 @@
       "mediaType": "labortoday"
     },
     {
-      "id": "2026-12-07-2477083",
+      "id": "2026-12-07-5826447",
       "title": "고용노동부, 73년만에 근로감독관을 '노동감독관'으로 명칭 변경",
       "press": "대한일보",
       "date": "2026-12-07",
@@ -1954,7 +2063,6 @@
       "priority": false,
       "priorityBadge": "",
       "tags": [
-        "노사·교섭",
         "고용노동부"
       ]
     },
@@ -2205,6 +2313,21 @@
       "tags": [
         "노사·교섭",
         "법령·발의"
+      ]
+    },
+    {
+      "id": "2026-12-04-4497907",
+      "title": "67개 매장에 5명씩만…‘절전모드’ 돌입한 홈플러스",
+      "press": "시사저널",
+      "date": "2026-12-04",
+      "time": "17:00",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9kaGl2NW5iYWhSTXNINmlwZzBtVnJHTTVDSllLMmN6TGVTYTQ4Q05nT1FJbEJlSGpOa3RHb0p0bmRBcmhKal9xb1BqTnlwWmdvbjhJX3JMZFByRWY3TzI1eTVlZlpvUU9lYmRtME1nRdIBc0FVX3lxTE02Z05JbFN1SXV4LUVhTnIwS0xSZUppVk85bDkxMFZrQTV4bFBVMjd0LVc5T01VNlYxNEV1cDQ3cGY3a0lIRWtjS3o5UDNXbHVxcktNaDJKaWU4V2s0WGZkcUxPREY3aWdfaGdtaU5ORmtsRW8?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": true,
+      "priorityBadge": "유통업 노무",
+      "tags": [
+        "백화점·유통업"
       ]
     },
     {
@@ -2565,7 +2688,7 @@
       "mediaType": "labortoday"
     },
     {
-      "id": "2026-12-01-2201798",
+      "id": "2026-12-01-8705941",
       "title": "감사 인사 전하는 정현석 롯데백화점 대표",
       "press": "뉴스핌",
       "date": "2026-12-01",
@@ -2577,6 +2700,22 @@
       "priorityBadge": "유통업 노무",
       "tags": [
         "백화점·유통업"
+      ]
+    },
+    {
+      "id": "2026-12-01-5292904",
+      "title": "홈플러스 노동자, 체불임금 지원은 ‘그림의 떡’",
+      "press": "매일노동뉴스",
+      "date": "2026-12-01",
+      "time": "17:00",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WMUppOHpHV21IdjFuUUJsV19fV0RJTDA0b2d2U2szU05ZMXhuUnBBTjRWVzh5TmpLNzd3c1A5TUpmak1XNnJpREItR0U4OFd2ZWUzazlMRmdnRmkxZ3UyNXFCYnlFYUxyR3ZJUUNId2E?oc=5",
+      "category": "issue",
+      "mediaType": "labortoday",
+      "priority": true,
+      "priorityBadge": "유통업 노무",
+      "tags": [
+        "백화점·유통업",
+        "임금·통상임금"
       ]
     },
     {
@@ -2596,38 +2735,7 @@
       ]
     },
     {
-      "id": "2026-12-01-984692",
-      "title": "홈플러스 노동자, 체불임금 지원은 ‘그림의 떡’",
-      "press": "매일노동뉴스",
-      "date": "2026-12-01",
-      "time": "06:30",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WMUppOHpHV21IdjFuUUJsV19fV0RJTDA0b2d2U2szU05ZMXhuUnBBTjRWVzh5TmpLNzd3c1A5TUpmak1XNnJpREItR0U4OFd2ZWUzazlMRmdnRmkxZ3UyNXFCYnlFYUxyR3ZJUUNId2E?oc=5",
-      "category": "issue",
-      "mediaType": "labortoday",
-      "priority": true,
-      "priorityBadge": "유통업 노무",
-      "tags": [
-        "백화점·유통업",
-        "임금·통상임금"
-      ]
-    },
-    {
-      "id": "2026-11-30-3102177",
-      "title": "[김형동 기후노동위 노동법안심사소위원장] “근로기준법 5명 미만 적용, 선순위로 입법해야”",
-      "press": "매일노동뉴스",
-      "date": "2026-11-30",
-      "time": "17:00",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE41ZTNDMnpuTFJaVi11OHcwVkJCdEdfQTlQbXFQRVF5VGVRYnMwcE9tRmJUa0VfTVl1UlBVU1NQbEZwc1dWbDJoMXcyRmdudDU4Uzc2VTBIT1dSNjRFcFRNb2JRWHJBNXUxU2pjM2NXSjY?oc=5",
-      "category": "policy",
-      "mediaType": "labortoday",
-      "priority": true,
-      "priorityBadge": "법령 발의·논의",
-      "tags": [
-        "법령·발의"
-      ]
-    },
-    {
-      "id": "2026-11-30-6214704",
+      "id": "2026-11-30-9426855",
       "title": "휴업에 일자리 잃은 홈플러스 직원들…노조, 겸업금지 해제 요청",
       "press": "뉴스1",
       "date": "2026-11-30",
@@ -2640,6 +2748,21 @@
       "tags": [
         "백화점·유통업",
         "노사·교섭"
+      ]
+    },
+    {
+      "id": "2026-11-30-434694",
+      "title": "[김형동 기후노동위 노동법안심사소위원장] “근로기준법 5명 미만 적용, 선순위로 입법해야”",
+      "press": "매일노동뉴스",
+      "date": "2026-11-30",
+      "time": "17:00",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE41ZTNDMnpuTFJaVi11OHcwVkJCdEdfQTlQbXFQRVF5VGVRYnMwcE9tRmJUa0VfTVl1UlBVU1NQbEZwc1dWbDJoMXcyRmdudDU4Uzc2VTBIT1dSNjRFcFRNb2JRWHJBNXUxU2pjM2NXSjY?oc=5",
+      "category": "policy",
+      "mediaType": "labortoday",
+      "priority": true,
+      "priorityBadge": "법령 발의·논의",
+      "tags": [
+        "법령·발의"
       ]
     },
     {
@@ -2688,6 +2811,22 @@
       "priorityBadge": "법령 발의·논의",
       "tags": [
         "노사·교섭"
+      ]
+    },
+    {
+      "id": "2026-11-30-6569019",
+      "title": "이재명 정부의 ‘동일가치노동 동일임금’ 법제화 추진",
+      "press": "법률신문",
+      "date": "2026-11-30",
+      "time": "17:00",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4zTEl4bF9fUWVnaF9DWnFHZ0Z2d3Fkcmw0eEk0UU03WmZvTVIzcDR1YTdDZTNuN25TMlRDZzR0N3ZsaURmVzhybG9GXzR4VTFhRDVJNUhrNnhnOHNFZ0ozdE9LblBuR21iX0xmT2J30gFyQVVfeXFMT1E5VzBMVm5KQ3pWUVRuXzlKTFJWLU85V202VzhzLTNFREdSeEs5NmtUXzNQRGotZV9aUmxPaWhlVk1uU1ZPcWpva3I5NFFRd045SEVqYjN0RXVsMjd0VV9JcDQ5RlBpemh1ZXpFTEJBWlFn?oc=5",
+      "category": "policy",
+      "mediaType": "general",
+      "priority": false,
+      "priorityBadge": "",
+      "tags": [
+        "법령·발의",
+        "임금·통상임금"
       ]
     },
     {
@@ -2754,7 +2893,22 @@
       ]
     },
     {
-      "id": "2026-11-27-5360266",
+      "id": "2026-11-27-9498562",
+      "title": "한국노총 정년연장관련 긴급 기자회견(20261127) - 포토갤러리",
+      "press": "inochong.org",
+      "date": "2026-11-27",
+      "time": "14:40",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBKRzlOV3RBd25LeUtxOTdRY2hJWVBSb1EtclNCd1M4akxQSEJNazVBYXR0bTQ4b0QxNWQtd2lNOHVEQ1ZuTG13?oc=5",
+      "category": "issue",
+      "mediaType": "general",
+      "priority": true,
+      "priorityBadge": "양대노총 동향",
+      "tags": [
+        "양대노총"
+      ]
+    },
+    {
+      "id": "2026-11-27-5354143",
       "title": "[성명] 소득공백 해소 없는 정년연장안에 동의할 수 없다",
       "press": "민주노총",
       "date": "2026-11-27",
@@ -2784,22 +2938,7 @@
       ]
     },
     {
-      "id": "2026-11-26-1924846",
-      "title": "양대 노총 “65세 정년연장, 연내 입법 안하면 대화 없다”",
-      "press": "매일노동뉴스",
-      "date": "2026-11-26",
-      "time": "17:00",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSTmtxNlUyR0hfWjJYSURfNHZsSk5hVVJ3bmROQzFhV3Zwb3hYY1FHaDF1Wk1mZlRxaURLbkZNQVBiRDZTa0N4dGk3ZHhhY1N1VWdYMjlVTVU2dHdfNlFBb2NqTG02TUVqdWpuNWVBZTA?oc=5",
-      "category": "issue",
-      "mediaType": "labortoday",
-      "priority": true,
-      "priorityBadge": "법령 발의·논의",
-      "tags": [
-        "법령·발의"
-      ]
-    },
-    {
-      "id": "2026-11-26-5911045",
+      "id": "2026-11-26-3498430",
       "title": "홈플러스 인수 컨소시엄, 이르면 내일 본사 입성…노조 \"신중 대응\"",
       "press": "뉴시스",
       "date": "2026-11-26",
@@ -2815,7 +2954,23 @@
       ]
     },
     {
-      "id": "2026-11-26-5400688",
+      "id": "2026-11-26-1924846",
+      "title": "양대 노총 “65세 정년연장, 연내 입법 안하면 대화 없다”",
+      "press": "매일노동뉴스",
+      "date": "2026-11-26",
+      "time": "17:00",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSTmtxNlUyR0hfWjJYSURfNHZsSk5hVVJ3bmROQzFhV3Zwb3hYY1FHaDF1Wk1mZlRxaURLbkZNQVBiRDZTa0N4dGk3ZHhhY1N1VWdYMjlVTVU2dHdfNlFBb2NqTG02TUVqdWpuNWVBZTA?oc=5",
+      "category": "issue",
+      "mediaType": "labortoday",
+      "priority": true,
+      "priorityBadge": "법령 발의·논의",
+      "tags": [
+        "노사·교섭",
+        "법령·발의"
+      ]
+    },
+    {
+      "id": "2026-11-26-8963420",
       "title": "'육아휴직' 중 아이 맡기고 세무사 합격…고용노동부에 신고당했다",
       "press": "머니투데이",
       "date": "2026-11-26",
@@ -2860,7 +3015,7 @@
       ]
     },
     {
-      "id": "2026-11-24-4789659",
+      "id": "2026-11-24-2754921",
       "title": "[아리오씨오에스 김승준 대표의 리테일 매장 인력 수탁 구조] 코스메틱 매장 판매 인력, 백화점·H&B·브랜드 단독 매장 별 달라지는 운영 구조",
       "press": "아웃소싱타임스",
       "date": "2026-11-24",
@@ -2906,7 +3061,7 @@
       ]
     },
     {
-      "id": "2026-11-22-367855",
+      "id": "2026-11-22-6514296",
       "title": "노동장관 \"정년연장, 27일 與 특위서 결론 안 나면 정부안 발표\"",
       "press": "연합뉴스",
       "date": "2026-11-22",
@@ -2937,7 +3092,7 @@
       ]
     },
     {
-      "id": "2026-11-20-1496068",
+      "id": "2026-11-20-1341142",
       "title": "과반수 노조가 근로기준법상 근로자대표로 작성한 서면합의를 단체협약으로 볼 수 있는가",
       "press": "월간노동법률",
       "date": "2026-11-20",
@@ -3002,7 +3157,7 @@
       ]
     },
     {
-      "id": "2026-11-17-5279866",
+      "id": "2026-11-17-5549014",
       "title": "[ANDA 칼럼] 새벽 배송보다 '대형마트 의무휴업 평일 전환'이 먼저다",
       "press": "뉴스핌",
       "date": "2026-11-17",
@@ -3222,12 +3377,12 @@
       "mediaType": "general"
     },
     {
-      "id": "2026-10-29-7638383",
-      "title": "현대백화점그룹, 장호진·박홍진 부회장 승진…50명 정기 인사",
-      "press": "연합인포맥스",
+      "id": "2026-10-29-5555124",
+      "title": "[인사] 현대백화점그룹",
+      "press": "연합뉴스",
       "date": "2026-10-29",
       "time": "16:00",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBvMDY0QUsxUGlDcUYwRUdBeWdUZnRDS0VNLUUzbXhNakdfNmdrNVBwOHRNRE4zQnVFcWEyeklIUy1CMkZWc3g0SEFYM0RKSXdPYUp2Q1VERzl3YkRqNFNiT3RYbl90RlEzMnB2bngwWGk?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1HOHM4WHFlQmFDLV8xdV9QMmRTSWRUTHoycFFaMHFZaW9qN29WdzAyOFBrcFpTMHUxcDVoeDVJOTRRZFBrLXAxLXlid3VTUFZMUGMtdjB4VnI2VUXSAWBBVV95cUxPa1AzWXBnZm9aSDBoQ2FFWk9yUEtCV0s0NG5mZ2E5Q2FST3c4MmtNaVZBeXV2TXhINkJJWmpsY05jMW56Z3dyVTNFV3M2ZDFWanRTaTBPY092VGlEXzhIaVU?oc=5",
       "category": "issue",
       "mediaType": "general",
       "priority": true,
@@ -3300,7 +3455,7 @@
       ]
     },
     {
-      "id": "2026-09-28-982025",
+      "id": "2026-09-28-9820582",
       "title": "[기자수첩] 다시 불 지핀 대형마트 의무휴업 규제, 실효성은?",
       "press": "파이낸셜포스트",
       "date": "2026-09-28",
@@ -3331,7 +3486,7 @@
       ]
     },
     {
-      "id": "2026-09-18-4174270",
+      "id": "2026-09-18-3206868",
       "title": "소비자 절반 \"대형마트 의무 휴업 폐지해야\"... 휴업일엔 온라인몰 이용",
       "press": "반론보도닷컴",
       "date": "2026-09-18",
